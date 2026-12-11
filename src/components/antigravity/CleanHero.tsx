@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ArrowRight, Terminal } from "lucide-react";
 import {
   IitjStudioLockup,
@@ -56,10 +57,10 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ onOpenJoinModal }) => {
                   <span>Join AWS SBG</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-                <a href="#curriculum" className="ag-btn-light">
+                <Link href="/about-aws" className="ag-btn-light">
                   <Terminal className="w-4 h-4 text-[#6BE63E]" />
-                  <span>Explore Curriculum</span>
-                </a>
+                  <span>Explore AWS & Cloud</span>
+                </Link>
               </div>
 
               {/* Clean 4-Cell Tabular Metrics */}

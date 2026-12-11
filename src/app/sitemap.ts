@@ -1,12 +1,23 @@
 import { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://aws-sbg-iitj.ac.in",
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
+  const baseUrl = "https://aws-sbg-iitj.ac.in";
+  const routes = [
+    "",
+    "/about-aws",
+    "/about-sbg",
+    "/community",
+    "/iit-jodhpur",
+    "/activities",
+    "/events",
+    "/team",
+    "/resources",
   ];
+
+  return routes.map((route) => ({
+    url: `${baseUrl}${route}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly",
+    priority: route === "" ? 1 : 0.8,
+  }));
 }

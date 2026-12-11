@@ -1,10 +1,11 @@
 "use client";
 
 import React from "react";
-import { AwsWordmark, BuilderGridMark } from "@/components/studio/StudioMarks";
+import Link from "next/link";
 import { SOCIAL_LINKS } from "@/config/socials";
 import { ExternalLink, ArrowUp, MessageCircle, Mail } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/BrandIcons";
+import { AwsWordmark, BuilderGridMark } from "@/components/studio/StudioMarks";
 
 export const CleanFooter: React.FC = () => {
   const scrollToTop = () => {
@@ -13,7 +14,7 @@ export const CleanFooter: React.FC = () => {
 
   return (
     <footer id="about" className="border-t border-[#262626] bg-black text-neutral-400 text-xs font-sans">
-      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-16">
+      <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-6 sm:px-10 py-14">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-12">
           {/* Col 1: Brand & Bio */}
           <div className="col-span-2 space-y-4">
@@ -29,16 +30,16 @@ export const CleanFooter: React.FC = () => {
                 </span>
               </div>
             </div>
-            <p className="text-slate-400 text-xs leading-relaxed max-w-sm">
-              Empowering student developers at Indian Institute of Technology Jodhpur to build,
-              experiment, and deploy in the cloud-first era on Amazon Web Services.
+            <p className="text-neutral-400 text-xs leading-relaxed max-w-sm">
+              Student-led AWS developer community at Indian Institute of Technology Jodhpur
+              building cloud-native systems, AI applications, and open technical fluency.
             </p>
             <div className="flex items-center gap-2 pt-2">
               <a
                 href={SOCIAL_LINKS.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors"
+                className="p-2 bg-[#0a0a0a] hover:bg-[#141414] text-neutral-300 hover:text-white border border-[#262626] transition-colors"
                 aria-label="LinkedIn"
               >
                 <LinkedinIcon className="w-4 h-4" />
@@ -47,14 +48,14 @@ export const CleanFooter: React.FC = () => {
                 href={SOCIAL_LINKS.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 rounded-lg bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors"
+                className="p-2 bg-[#0a0a0a] hover:bg-[#141414] text-neutral-300 hover:text-white border border-[#262626] transition-colors"
                 aria-label="WhatsApp Community"
               >
                 <MessageCircle className="w-4 h-4" />
               </a>
               <a
                 href={SOCIAL_LINKS.email}
-                className="p-2 rounded-lg bg-white/[0.04] hover:bg-white/10 text-slate-300 hover:text-white border border-white/10 transition-colors"
+                className="p-2 bg-[#0a0a0a] hover:bg-[#141414] text-neutral-300 hover:text-white border border-[#262626] transition-colors"
                 aria-label="Email"
               >
                 <Mail className="w-4 h-4" />
@@ -62,86 +63,75 @@ export const CleanFooter: React.FC = () => {
             </div>
           </div>
 
-          {/* Col 2: SBG Teams */}
+          {/* Col 2: Explore Ecosystem */}
           <div>
-            <div className="font-mono text-slate-300 text-xs font-semibold mb-3">
-              SBG Teams
+            <div className="font-mono text-white text-xs font-semibold mb-3">
+              Ecosystem
             </div>
-            <ul className="space-y-2 text-slate-400">
+            <ul className="space-y-2 text-neutral-400 font-mono">
               <li>
-                <a href="#team-technical" className="hover:text-white transition-colors">
-                  Technical Team (Lead: Bishal Saha)
-                </a>
+                <Link href="/" className="hover:text-[#6BE63E] transition-colors">
+                  Home
+                </Link>
               </li>
               <li>
-                <a href="#team-community" className="hover:text-white transition-colors">
-                  Community (Lead: Quazi Arqam)
-                </a>
+                <Link href="/about-aws" className="hover:text-[#6BE63E] transition-colors">
+                  About AWS
+                </Link>
               </li>
               <li>
-                <a href="#team-social" className="hover:text-white transition-colors">
-                  Social Media (Lead: Rahul Wakhale)
-                </a>
+                <Link href="/about-sbg" className="hover:text-[#6BE63E] transition-colors">
+                  About Student Builder Groups
+                </Link>
               </li>
               <li>
-                <a href="#team-leadership" className="hover:text-white transition-colors">
-                  Leadership & Advisory
-                </a>
+                <Link href="/community" className="hover:text-[#6BE63E] transition-colors">
+                  AWS SBG IIT Jodhpur
+                </Link>
               </li>
               <li>
-                <a href="#directory" className="hover:text-white transition-colors">
-                  All 17 Members Directory
-                </a>
+                <Link href="/iit-jodhpur" className="hover:text-[#6BE63E] transition-colors">
+                  About IIT Jodhpur
+                </Link>
               </li>
             </ul>
           </div>
 
-          {/* Col 3: Academic & Community Links */}
+          {/* Col 3: Programs & Directory */}
           <div>
-            <div className="font-mono text-slate-300 text-xs font-semibold mb-3">
-              Resources & Institute
+            <div className="font-mono text-white text-xs font-semibold mb-3">
+              Programs & Hub
             </div>
-            <ul className="space-y-2 text-slate-400">
+            <ul className="space-y-2 text-neutral-400 font-mono">
               <li>
-                <a href="#lectures" className="hover:text-white transition-colors">
-                  Free AWS Video Lectures
-                </a>
+                <Link href="/activities" className="hover:text-[#6BE63E] transition-colors">
+                  Activities & CLI Labs
+                </Link>
               </li>
               <li>
-                <a href="#curriculum" className="hover:text-white transition-colors">
-                  Curriculum Roadmap
-                </a>
+                <Link href="/events" className="hover:text-[#6BE63E] transition-colors">
+                  Events & Hack-to-Ween
+                </Link>
               </li>
               <li>
-                <a href="#research" className="hover:text-white transition-colors">
-                  Research Papers & CLI Labs
-                </a>
+                <Link href="/team" className="hover:text-[#6BE63E] transition-colors">
+                  Our Team (17 Builders)
+                </Link>
               </li>
               <li>
-                <a href="#certifications" className="hover:text-white transition-colors">
-                  100 Free Badges & Certs
-                </a>
+                <Link href="/resources" className="hover:text-[#6BE63E] transition-colors">
+                  Learning Resources
+                </Link>
               </li>
               <li>
                 <a
                   href={SOCIAL_LINKS.iitj}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-white transition-colors flex items-center gap-1"
+                  className="hover:text-[#6BE63E] transition-colors inline-flex items-center gap-1"
                 >
                   <span>IIT Jodhpur Official</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={SOCIAL_LINKS.meetup}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors flex items-center gap-1"
-                >
-                  <span>Official Meetup Chapter</span>
-                  <ExternalLink className="w-3 h-3 text-slate-500" />
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               </li>
             </ul>
@@ -149,21 +139,17 @@ export const CleanFooter: React.FC = () => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-slate-500 font-mono">
-          <div>
-            © 2026 AWS Student Builder Group IITJ • Indian Institute of Technology Jodhpur.
+        <div className="pt-8 border-t border-[#262626] flex flex-col sm:flex-row items-center justify-between gap-4 font-mono">
+          <div className="text-[11px] text-neutral-500 text-center sm:text-left">
+            © 2026 AWS Student Builder Group — IIT Jodhpur. Student-led community; independent of IITJ administration.
           </div>
-
-          <div className="flex items-center gap-4">
-            <button
-              onClick={scrollToTop}
-              className="p-1.5 rounded-lg bg-white/[0.04] hover:bg-white/10 text-slate-400 hover:text-white border border-white/10 transition-colors flex items-center gap-1 cursor-pointer"
-              title="Scroll to top"
-            >
-              <ArrowUp className="w-3.5 h-3.5" />
-              <span>Top</span>
-            </button>
-          </div>
+          <button
+            onClick={scrollToTop}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#0a0a0a] hover:bg-[#6BE63E] text-neutral-300 hover:text-black border border-[#262626] transition-colors cursor-pointer"
+          >
+            <ArrowUp className="w-3.5 h-3.5" />
+            <span>Back to top</span>
+          </button>
         </div>
       </div>
     </footer>

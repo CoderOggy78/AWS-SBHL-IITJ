@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import {
   StudioTile,
@@ -105,13 +106,13 @@ export const TeamFeatureShowcases: React.FC<{ onOpenJoinModal: () => void }> = (
 
           <div className="flex flex-col items-start md:items-end gap-4">
             <StudioCornerCluster variant="a" />
-            <a
-              href="#directory"
+            <Link
+              href="/team"
               className="text-xs font-mono text-[#6BE63E] hover:text-white inline-flex items-center gap-1.5 transition-colors"
             >
               <span>View all 17 members</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </a>
+            </Link>
           </div>
         </div>
 

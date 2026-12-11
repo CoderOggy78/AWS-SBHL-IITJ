@@ -14,8 +14,10 @@ import {
 } from "lucide-react";
 import { StudioTile, StudioCornerCluster, StudioRibbon } from "@/components/studio/StudioMarks";
 
-export const CleanTeamDirectory: React.FC = () => {
-  const [isExpanded, setIsExpanded] = useState<boolean>(false);
+export const CleanTeamDirectory: React.FC<{ defaultExpanded?: boolean }> = ({
+  defaultExpanded = false,
+}) => {
+  const [isExpanded, setIsExpanded] = useState<boolean>(defaultExpanded);
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
 
