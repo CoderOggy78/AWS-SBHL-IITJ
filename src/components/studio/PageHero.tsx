@@ -52,8 +52,8 @@ export const PageHero: React.FC<PageHeroProps> = ({
           <div className="space-y-5 max-w-3xl">
             <div className="inline-flex items-center gap-3">
               <StudioTile color={color} glyph={glyph} size={34} />
-              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                {index} // {eyebrow}
+              <span className="font-mono text-xs text-neutral-400">
+                {eyebrow}
               </span>
             </div>
 

@@ -9,7 +9,6 @@ import {
   Layers,
   Lock,
   Server,
-  Sparkles,
   Terminal,
   Users,
   Calendar,
@@ -135,7 +134,7 @@ function HomeHub() {
     { name: "Security & IAM", desc: "IAM, KMS, GuardDuty, Zero Trust", icon: Lock, hex: "#FF3B8B" },
     { name: "Serverless", desc: "AWS Lambda, API Gateway, EventBridge", icon: Cpu, hex: "#6BE63E" },
     { name: "AI / ML", desc: "SageMaker, Rekognition, Comprehend", icon: Cloud, hex: "#007BFF" },
-    { name: "Generative AI", desc: "Amazon Bedrock, RAG, Agents", icon: Sparkles, hex: "#FF5A00" },
+    { name: "Generative AI", desc: "Amazon Bedrock, RAG, Agents", icon: Layers, hex: "#FF5A00" },
   ];
 
   const quickRoutes = [
@@ -159,12 +158,7 @@ function HomeHub() {
         <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
             <div className="space-y-4 max-w-2xl">
-              <div className="inline-flex items-center gap-3">
-                <BuilderGridMark size={32} />
-                <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                  Ecosystem Overview // Four Foundational Pillars
-                </span>
-              </div>
+              <BuilderGridMark size={32} />
               <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
                 Explore the complete ecosystem
               </h2>
@@ -192,7 +186,7 @@ function HomeHub() {
                     <div className="inline-flex items-center gap-3">
                       <StudioTile color={item.color} glyph={item.glyph} size={34} />
                       <span className="font-mono text-xs text-neutral-400">
-                        {item.index} // {item.eyebrow}
+                        {item.eyebrow}
                       </span>
                     </div>
                   </div>
@@ -236,12 +230,7 @@ function HomeHub() {
         <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
             <div className="space-y-4 max-w-2xl">
-              <div className="inline-flex items-center gap-3">
-                <StudioTile color="blue" glyph="nodes-5" size={32} />
-                <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                  Technical Stack // 8 Cloud Domains
-                </span>
-              </div>
+              <StudioTile color="blue" glyph="nodes-5" size={32} />
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
                 Technology areas we explore
               </h2>
@@ -281,12 +270,7 @@ function HomeHub() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Left: What We Do */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-3">
-                <StudioTile color="pink" glyph="arc" size={30} />
-                <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1">
-                  Community Practice
-                </span>
-              </div>
+              <StudioTile color="pink" glyph="arc" size={30} />
               <h2 className="text-3xl font-semibold text-white">
                 What we do as a community
               </h2>
@@ -315,12 +299,7 @@ function HomeHub() {
 
             {/* Right: Featured Events */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="inline-flex items-center gap-3">
-                <StudioTile color="orange" glyph="triangle-3" size={30} />
-                <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1">
-                  Past Events Archive
-                </span>
-              </div>
+              <StudioTile color="orange" glyph="triangle-3" size={30} />
               <h2 className="text-3xl font-semibold text-white">
                 Recent chapter events
               </h2>
@@ -354,12 +333,7 @@ function HomeHub() {
         <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 sm:py-20">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-3">
-                <StudioTile color="green" glyph="circle" size={32} />
-                <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                  Site Directory // Dedicated Pages
-                </span>
-              </div>
+              <StudioTile color="green" glyph="circle" size={32} />
               <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
                 Navigate every section
               </h2>

@@ -56,12 +56,7 @@ export const CloudResearchPapers: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-3">
-              <StudioTile color="purple" glyph="metaball-diag" size={32} />
-              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                04 // Distributed Systems & Cloud Papers • Level 100–400
-              </span>
-            </div>
+            <StudioTile color="purple" glyph="metaball-diag" size={32} />
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
               Seminal Research Papers for Cloud Builders
             </h2>
@@ -289,7 +284,7 @@ export const CloudResearchPapers: React.FC = () => {
       </div>
 
       {/* Full-Bleed Studio Ribbon Divider */}
-      <StudioRibbon label="04 // Cloud Research & CLI Labs • IIT Jodhpur" offset={8} />
+      <StudioRibbon label="Cloud Research & CLI Labs • IIT Jodhpur" offset={8} />
     </section>
   );
 };

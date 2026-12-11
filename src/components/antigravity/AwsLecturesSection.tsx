@@ -62,12 +62,7 @@ export const AwsLecturesSection: React.FC = () => {
           title="Click to toggle lecture library"
         >
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-3">
-              <StudioTile color="green" glyph="arc" size={32} />
-              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                03 // 50 Curated Free YouTube Masterclasses • {isExpanded ? "Expanded" : "Click to Expand"}
-              </span>
-            </div>
+            <StudioTile color="green" glyph="arc" size={32} />
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white flex items-center gap-3">
               <span>Free AWS Video Lectures & Courses</span>
               <span className="inline-flex p-2 bg-[#0a0a0a] border border-[#262626] text-neutral-300 group-hover:border-white transition-colors">
@@ -391,7 +386,7 @@ export const AwsLecturesSection: React.FC = () => {
       </div>
 
       {/* Full-Bleed Studio Ribbon Divider */}
-      <StudioRibbon label="03 // 50 Free AWS Lectures • IIT Jodhpur" offset={6} />
+      <StudioRibbon label="50 Free AWS Lectures • IIT Jodhpur" offset={6} />
     </section>
   );
 };

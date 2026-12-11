@@ -49,7 +49,7 @@ export default function CommunityPage() {
         <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16">
           <div className="grid grid-cols-1 lg:grid-cols-3 border-t border-l border-[#262626]">
             <div className="bg-[#0a0a0a] border-r border-b border-[#262626] p-6 sm:p-8 space-y-3">
-              <div className="font-mono text-xs text-[#6BE63E]">01 // Vision</div>
+              <div className="font-mono text-xs text-[#6BE63E]">Vision</div>
               <h2 className="text-xl font-semibold text-white">Cloud Fluency for Every Student</h2>
               <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
                 Make production-grade cloud architecture, distributed systems, and applied AI
@@ -57,7 +57,7 @@ export default function CommunityPage() {
               </p>
             </div>
             <div className="bg-[#0a0a0a] border-r border-b border-[#262626] p-6 sm:p-8 space-y-3">
-              <div className="font-mono text-xs text-[#007BFF]">02 // Mission</div>
+              <div className="font-mono text-xs text-[#007BFF]">Mission</div>
               <h2 className="text-xl font-semibold text-white">Learn by Building Real Systems</h2>
               <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
                 Pair foundational computer systems theory with hands-on AWS CLI labs,
@@ -65,7 +65,7 @@ export default function CommunityPage() {
               </p>
             </div>
             <div className="bg-[#0a0a0a] border-r border-b border-[#262626] p-6 sm:p-8 space-y-3">
-              <div className="font-mono text-xs text-[#FF5A00]">03 // Governance</div>
+              <div className="font-mono text-xs text-[#FF5A00]">Governance</div>
               <h2 className="text-xl font-semibold text-white">Student-Led &amp; Faculty Guided</h2>
               <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed">
                 Led by Club Lead &amp; Organizer <span className="text-white">Vishwanath Barve</span> with

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Terminal, Layers, Users, Sparkles, BookOpen, Cpu } from "lucide-react";
+import { ArrowRight, Terminal, Layers, Users, Zap, BookOpen, Cpu } from "lucide-react";
 import { StudioShell } from "@/components/studio/StudioShell";
 import { PageHero } from "@/components/studio/PageHero";
 import { CloudResearchPapers } from "@/components/antigravity/CloudResearchPapers";
@@ -28,7 +28,7 @@ export default function ActivitiesPage() {
     {
       title: "Buildathons & GameDays",
       desc: "Team-based 24–36 hour rapid prototyping sprints tackling campus, sustainability, and generative AI challenges.",
-      icon: Sparkles,
+      icon: Zap,
       hex: "#FF5A00",
     },
     {

@@ -89,12 +89,7 @@ export const TeamFeatureShowcases: React.FC<{ onOpenJoinModal: () => void }> = (
         {/* Section Header with Studio Design Elements */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-3">
-              <BuilderGridMark size={32} />
-              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                01 // Chapter Squads & Governance
-              </span>
-            </div>
+            <BuilderGridMark size={32} />
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
               Four specialized builder squads
             </h2>
@@ -189,7 +184,7 @@ export const TeamFeatureShowcases: React.FC<{ onOpenJoinModal: () => void }> = (
       </div>
 
       {/* Full-Bleed Studio Ribbon Divider */}
-      <StudioRibbon label="01 // Chapter Squads • IIT Jodhpur" offset={2} />
+      <StudioRibbon label="Chapter Squads • IIT Jodhpur" offset={2} />
     </section>
   );
 };

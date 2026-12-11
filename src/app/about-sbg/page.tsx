@@ -42,7 +42,7 @@ export default function AboutSbgPage() {
         <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 space-y-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-7 bg-[#0a0a0a] border border-[#262626] p-6 sm:p-8 space-y-4">
-              <div className="font-mono text-xs text-[#A855F7]">01 // Program Evolution</div>
+              <div className="font-mono text-xs text-[#A855F7]">Program Evolution</div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-white">
                 From AWS Cloud Clubs to AWS Student Builder Groups
               </h2>
@@ -61,7 +61,7 @@ export default function AboutSbgPage() {
             </div>
 
             <div className="lg:col-span-5 bg-[#0a0a0a] border border-[#262626] p-6 sm:p-8 space-y-4">
-              <div className="font-mono text-xs text-[#6BE63E]">02 // Eligibility &amp; Access</div>
+              <div className="font-mono text-xs text-[#6BE63E]">Eligibility &amp; Access</div>
               <h3 className="text-xl font-semibold text-white">Who Can Participate?</h3>
               <ul className="space-y-3 text-xs sm:text-sm text-neutral-300 font-mono">
                 <li className="p-3 bg-black border border-[#262626]">

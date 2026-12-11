@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Globe, Server, Database, Lock, Cpu, Layers, Cloud, Sparkles } from "lucide-react";
+import { ArrowRight, Globe, Server, Database, Lock, Cpu, Layers, Cloud } from "lucide-react";
 import { StudioShell } from "@/components/studio/StudioShell";
 import { PageHero } from "@/components/studio/PageHero";
 import { StudioRibbon } from "@/components/studio/StudioMarks";
@@ -52,7 +52,7 @@ export default function AboutAwsPage() {
       name: "AI, ML & Generative AI",
       services: "Amazon Bedrock, Amazon SageMaker, Amazon Q",
       desc: "Managed foundation model APIs, RAG knowledge bases, and end-to-end machine learning training and inference pipelines.",
-      icon: Sparkles,
+      icon: Cpu,
       hex: "#6BE63E",
     },
   ];
@@ -87,7 +87,7 @@ export default function AboutAwsPage() {
         <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
             <div className="lg:col-span-6 bg-[#0a0a0a] border border-[#262626] p-6 sm:p-8 space-y-4">
-              <div className="font-mono text-xs text-[#FF5A00]">01 // Cloud Computing Fundamentals</div>
+              <div className="font-mono text-xs text-[#FF5A00]">Cloud Computing Fundamentals</div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-white">
                 What is Cloud Computing &amp; Why AWS Matters
               </h2>
@@ -105,7 +105,7 @@ export default function AboutAwsPage() {
             </div>
 
             <div className="lg:col-span-6 bg-[#0a0a0a] border border-[#262626] p-6 sm:p-8 space-y-4">
-              <div className="font-mono text-xs text-[#6BE63E]">02 // Global Infrastructure</div>
+              <div className="font-mono text-xs text-[#6BE63E]">Global Infrastructure</div>
               <h2 className="text-2xl sm:text-3xl font-semibold text-white">
                 Regions, Availability Zones &amp; Edge Locations
               </h2>
@@ -142,7 +142,7 @@ export default function AboutAwsPage() {
       <section className="bg-black">
         <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16">
           <div className="mb-10 pb-6 border-b border-[#262626]">
-            <div className="font-mono text-xs text-neutral-400 mb-2">03 // Service Ecosystem</div>
+            <div className="font-mono text-xs text-neutral-400 mb-2">Service Ecosystem</div>
             <h2 className="text-3xl font-semibold text-white">Core AWS Service Domains</h2>
           </div>
 

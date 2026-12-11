@@ -41,12 +41,7 @@ export const CleanCertifications: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-3">
-              <StudioTile color="blue" glyph="ring-4" size={32} />
-              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                05 // 100 Free Cloud Credentials
-              </span>
-            </div>
+            <StudioTile color="blue" glyph="ring-4" size={32} />
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
               Free Official AWS Badges & Certifications
             </h2>
@@ -148,7 +143,7 @@ export const CleanCertifications: React.FC = () => {
       </div>
 
       {/* Full-Bleed Studio Ribbon Divider */}
-      <StudioRibbon label="05 // 100 Free Badges & Certs • IIT Jodhpur" offset={3} />
+      <StudioRibbon label="100 Free Badges & Certs • IIT Jodhpur" offset={3} />
     </section>
   );
 };

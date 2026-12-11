@@ -17,12 +17,7 @@ export const CleanCurriculum: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-3">
-              <StudioTile color="orange" glyph="bowtie" size={32} />
-              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                02 // Curriculum Roadmap 2026–27
-              </span>
-            </div>
+            <StudioTile color="orange" glyph="bowtie" size={32} />
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
               Zero-to-Hero Cloud Curriculum
             </h2>
@@ -148,7 +143,7 @@ export const CleanCurriculum: React.FC = () => {
       </div>
 
       {/* Full-Bleed Studio Ribbon Divider */}
-      <StudioRibbon label="02 // Zero-to-Hero Curriculum • IIT Jodhpur" offset={4} />
+      <StudioRibbon label="Zero-to-Hero Curriculum • IIT Jodhpur" offset={4} />
     </section>
   );
 };

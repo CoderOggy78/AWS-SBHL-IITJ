@@ -82,12 +82,7 @@ export const CleanTeamDirectory: React.FC<{ defaultExpanded?: boolean }> = ({
           title="Click to toggle team directory"
         >
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-3">
-              <StudioTile color="green" glyph="cross" size={32} />
-              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                06 // Core Directory (2026–27) • {isExpanded ? "Expanded" : "Click to Expand"}
-              </span>
-            </div>
+            <StudioTile color="green" glyph="cross" size={32} />
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white flex items-center gap-3">
               <span>Leadership & Team Directory</span>
               <span className="inline-flex p-2 bg-[#0a0a0a] border border-[#262626] text-neutral-300 group-hover:border-white transition-colors">
@@ -303,7 +298,7 @@ export const CleanTeamDirectory: React.FC<{ defaultExpanded?: boolean }> = ({
       </div>
 
       {/* Full-Bleed Studio Ribbon Divider */}
-      <StudioRibbon label="06 // 17 Core Builders • IIT Jodhpur" offset={5} />
+      <StudioRibbon label="17 Core Builders • IIT Jodhpur" offset={5} />
     </section>
   );
 };
