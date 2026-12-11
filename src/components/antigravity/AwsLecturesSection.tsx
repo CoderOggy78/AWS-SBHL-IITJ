@@ -12,7 +12,7 @@ import {
   ChevronUp,
   Layers,
 } from "lucide-react";
-import { StudioTile } from "@/components/studio/StudioMarks";
+import { StudioTile, StudioCornerCluster, StudioRibbon } from "@/components/studio/StudioMarks";
 
 export const AwsLecturesSection: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -53,8 +53,8 @@ export const AwsLecturesSection: React.FC = () => {
   };
 
   return (
-    <section id="lectures" className="bg-black border-b border-[#262626] scroll-mt-16">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
+    <section id="lectures" className="bg-black scroll-mt-16">
+      <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 sm:py-20">
         {/* Section Header */}
         <div
           onClick={() => setIsExpanded(!isExpanded)}
@@ -74,11 +74,12 @@ export const AwsLecturesSection: React.FC = () => {
                 <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
               </span>
             </h2>
+            <p className="text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
+              Master Cloud Computing, DevOps, Cloud Security, System Design, and Generative AI
+              with 50 verified full-length YouTube courses and re:Invent masterclasses.
+            </p>
           </div>
-          <p className="text-sm sm:text-base text-neutral-400 max-w-md leading-relaxed">
-            Master Cloud Computing, DevOps, Cloud Security, System Design, and Generative AI
-            with 50 verified full-length YouTube courses and re:Invent masterclasses.
-          </p>
+          <StudioCornerCluster variant="c" />
         </div>
 
         {/* Menu Bar Control */}
@@ -388,6 +389,9 @@ export const AwsLecturesSection: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Full-Bleed Studio Ribbon Divider */}
+      <StudioRibbon label="03 // 50 Free AWS Lectures • IIT Jodhpur" offset={6} />
     </section>
   );
 };

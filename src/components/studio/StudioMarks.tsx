@@ -384,12 +384,78 @@ export const StudioCheckerboardMosaic: React.FC<{ className?: string }> = ({
 };
 
 /**
- * Horizontal Tile Ribbon matching Image 3
+ * Compact Stepped Tile Cluster for Section Headers
  */
-export const StudioRibbon: React.FC<{ className?: string }> = ({
+export const StudioCornerCluster: React.FC<{
+  variant?: "a" | "b" | "c";
+  className?: string;
+}> = ({ variant = "a", className = "" }) => {
+  const sets: Record<
+    "a" | "b" | "c",
+    Array<{ color: StudioColor; glyph: StudioGlyphType } | null>
+  > = {
+    a: [
+      null,
+      { color: "green", glyph: "nodes-5" },
+      { color: "pink", glyph: "arc" },
+      { color: "blue", glyph: "aperture" },
+      null,
+      { color: "orange", glyph: "triangle-3" },
+    ],
+    b: [
+      { color: "purple", glyph: "metaball-double" },
+      null,
+      { color: "green", glyph: "cross" },
+      null,
+      { color: "blue", glyph: "bowtie" },
+      { color: "pink", glyph: "circle" },
+    ],
+    c: [
+      null,
+      { color: "orange", glyph: "halfmoon" },
+      { color: "purple", glyph: "ring-4" },
+      { color: "green", glyph: "metaball-diag" },
+      { color: "blue", glyph: "nodes-5" },
+      null,
+    ],
+  };
+
+  const items = sets[variant];
+
+  return (
+    <div
+      className={`hidden md:grid grid-cols-3 gap-0 border border-[#262626] bg-black shrink-0 ${className}`}
+    >
+      {items.map((item, i) =>
+        item ? (
+          <StudioTile
+            key={i}
+            color={item.color}
+            glyph={item.glyph}
+            size={36}
+          />
+        ) : (
+          <div key={i} className="w-[36px] h-[36px] bg-black" />
+        )
+      )}
+    </div>
+  );
+};
+
+/**
+ * Full-Bleed Horizontal Tile Ribbon matching Reference Image 1 & 3
+ * Fills edge-to-edge with zero empty side gaps
+ */
+export const StudioRibbon: React.FC<{
+  className?: string;
+  label?: string;
+  offset?: number;
+}> = ({
   className = "",
+  label = "Student Builder Group • IIT Jodhpur",
+  offset = 0,
 }) => {
-  const ribbonTiles: Array<{ color: StudioColor; glyph: StudioGlyphType }> = [
+  const baseTiles: Array<{ color: StudioColor; glyph: StudioGlyphType }> = [
     { color: "green", glyph: "arc" },
     { color: "purple", glyph: "aperture" },
     { color: "orange", glyph: "bowtie" },
@@ -399,24 +465,37 @@ export const StudioRibbon: React.FC<{ className?: string }> = ({
     { color: "pink", glyph: "nodes-5" },
     { color: "blue", glyph: "metaball-diag" },
     { color: "green", glyph: "circle" },
+    { color: "orange", glyph: "triangle-3" },
+    { color: "purple", glyph: "ring-4" },
   ];
+
+  // Generate enough tiles to span any ultra-wide screen edge-to-edge
+  const rotatedTiles = Array.from({ length: 28 }, (_, i) => {
+    return baseTiles[(i + offset) % baseTiles.length];
+  });
 
   return (
     <div
-      className={`w-full overflow-x-auto no-scrollbar border-y border-[#262626] bg-black ${className}`}
+      className={`w-full overflow-hidden border-y border-[#262626] bg-black ${className}`}
     >
-      <div className="max-w-[1440px] mx-auto flex items-stretch h-12 sm:h-14">
-        <div className="flex items-center px-3 sm:px-4 border-r border-[#262626] shrink-0">
+      <div className="w-full flex items-stretch h-12 sm:h-14">
+        {/* Left tile accents */}
+        <div className="hidden xl:flex items-stretch shrink-0">
+          <StudioTile color="orange" glyph="bowtie" size={56} className="h-full aspect-square" />
+          <StudioTile color="blue" glyph="nodes-5" size={56} className="h-full aspect-square" />
+        </div>
+
+        <div className="flex items-center px-3 sm:px-4 border-x border-[#262626] shrink-0 bg-black">
           <AwsWordmark width={34} />
         </div>
         <div className="shrink-0">
           <BuilderGridMark size={56} className="h-full w-auto" />
         </div>
         <div className="bg-white text-black font-mono text-xs sm:text-sm font-medium px-5 sm:px-8 flex items-center whitespace-nowrap shrink-0">
-          Student Builder Group • IIT Jodhpur
+          {label}
         </div>
-        <div className="flex items-stretch flex-1">
-          {ribbonTiles.map((tile, idx) => (
+        <div className="flex items-stretch flex-1 min-w-0 overflow-hidden">
+          {rotatedTiles.map((tile, idx) => (
             <StudioTile
               key={idx}
               color={tile.color}

@@ -13,7 +13,7 @@ import {
   CheckCircle2,
   ChevronRight,
 } from "lucide-react";
-import { StudioTile } from "@/components/studio/StudioMarks";
+import { StudioTile, StudioCornerCluster, StudioRibbon } from "@/components/studio/StudioMarks";
 
 export const CloudResearchPapers: React.FC = () => {
   const [selectedLevel, setSelectedLevel] = useState<string>("All");
@@ -51,8 +51,8 @@ export const CloudResearchPapers: React.FC = () => {
   };
 
   return (
-    <section id="research" className="bg-black border-b border-[#262626] scroll-mt-16">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
+    <section id="research" className="bg-black scroll-mt-16">
+      <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 sm:py-20">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
           <div className="space-y-4 max-w-2xl">
@@ -65,11 +65,12 @@ export const CloudResearchPapers: React.FC = () => {
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
               Seminal Research Papers for Cloud Builders
             </h2>
+            <p className="text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
+              Peer-reviewed literature behind Amazon Dynamo, Firecracker microVMs, Aurora, and
+              Bedrock AI agents—paired with interactive CLI labs.
+            </p>
           </div>
-          <p className="text-sm sm:text-base text-neutral-400 max-w-md leading-relaxed">
-            Peer-reviewed literature behind Amazon Dynamo, Firecracker microVMs, Aurora, and
-            Bedrock AI agents—paired with interactive CLI labs.
-          </p>
+          <StudioCornerCluster variant="a" />
         </div>
 
         {/* Controls: Level Switcher & Search Bar */}
@@ -286,6 +287,9 @@ export const CloudResearchPapers: React.FC = () => {
           </a>
         </div>
       </div>
+
+      {/* Full-Bleed Studio Ribbon Divider */}
+      <StudioRibbon label="04 // Cloud Research & CLI Labs • IIT Jodhpur" offset={8} />
     </section>
   );
 };

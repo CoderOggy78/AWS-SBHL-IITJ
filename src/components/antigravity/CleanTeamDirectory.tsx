@@ -12,7 +12,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
-import { StudioTile } from "@/components/studio/StudioMarks";
+import { StudioTile, StudioCornerCluster, StudioRibbon } from "@/components/studio/StudioMarks";
 
 export const CleanTeamDirectory: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -71,8 +71,8 @@ export const CleanTeamDirectory: React.FC = () => {
   };
 
   return (
-    <section id="directory" className="bg-black border-b border-[#262626] scroll-mt-16">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
+    <section id="directory" className="bg-black scroll-mt-16">
+      <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 sm:py-20">
         {/* Section Header */}
         <div
           onClick={() => setIsExpanded(!isExpanded)}
@@ -92,11 +92,12 @@ export const CleanTeamDirectory: React.FC = () => {
                 <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
               </span>
             </h2>
+            <p className="text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
+              Meet the 17 student organizers, technical builders, and creative leads spearheading
+              the chapter at IIT Jodhpur.
+            </p>
           </div>
-          <p className="text-sm sm:text-base text-neutral-400 max-w-md leading-relaxed">
-            Meet the 17 student organizers, technical builders, and creative leads spearheading
-            the chapter at IIT Jodhpur.
-          </p>
+          <StudioCornerCluster variant="c" />
         </div>
 
         {/* Category Filters, Search & Expand Controls */}
@@ -298,6 +299,9 @@ export const CleanTeamDirectory: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Full-Bleed Studio Ribbon Divider */}
+      <StudioRibbon label="06 // 17 Core Builders • IIT Jodhpur" offset={5} />
     </section>
   );
 };

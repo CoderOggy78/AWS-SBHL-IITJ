@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { CLOUD_ROADMAP_STAGES } from "@/data/roadmap";
 import { CheckCircle2 } from "lucide-react";
-import { StudioTile } from "@/components/studio/StudioMarks";
+import { StudioTile, StudioCornerCluster, StudioRibbon } from "@/components/studio/StudioMarks";
 
 export const CleanCurriculum: React.FC = () => {
   const [selectedPhase, setSelectedPhase] = useState<number>(0);
@@ -12,8 +12,8 @@ export const CleanCurriculum: React.FC = () => {
   const phaseAccents = ["#6BE63E", "#007BFF", "#A855F7", "#FF5A00"];
 
   return (
-    <section id="curriculum" className="bg-black border-b border-[#262626] scroll-mt-16">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
+    <section id="curriculum" className="bg-black scroll-mt-16">
+      <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 sm:py-20">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
           <div className="space-y-4 max-w-2xl">
@@ -26,11 +26,12 @@ export const CleanCurriculum: React.FC = () => {
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
               Zero-to-Hero Cloud Curriculum
             </h2>
+            <p className="text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
+              A structured milestone pathway taking student developers from systems fundamentals
+              to enterprise cloud architectures and generative AI with Amazon Bedrock.
+            </p>
           </div>
-          <p className="text-sm sm:text-base text-neutral-400 max-w-md leading-relaxed">
-            A structured milestone pathway taking student developers from systems fundamentals
-            to enterprise cloud architectures and generative AI with Amazon Bedrock.
-          </p>
+          <StudioCornerCluster variant="b" />
         </div>
 
         {/* Phase Selectors */}
@@ -145,6 +146,9 @@ export const CleanCurriculum: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Full-Bleed Studio Ribbon Divider */}
+      <StudioRibbon label="02 // Zero-to-Hero Curriculum • IIT Jodhpur" offset={4} />
     </section>
   );
 };

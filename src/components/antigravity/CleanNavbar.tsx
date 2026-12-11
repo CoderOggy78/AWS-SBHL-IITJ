@@ -56,6 +56,17 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({ onOpenJoinModal }) => 
             {teamsDropdownOpen && (
               <div className="absolute top-full left-0 mt-0 w-72 bg-[#0a0a0a] border border-[#262626] shadow-2xl">
                 <a
+                  href="#team-leadership"
+                  onClick={() => setTeamsDropdownOpen(false)}
+                  className="flex items-center justify-between px-4 py-3 text-xs border-b border-[#262626] hover:bg-[#141414] transition-colors"
+                >
+                  <div>
+                    <div className="font-semibold text-white">Leadership & Advisory</div>
+                    <div className="text-[11px] text-neutral-400">Vishwanath Barve • Ashwani Dwivedi Sir</div>
+                  </div>
+                  <span className="w-2.5 h-2.5 bg-[#FF5A00]" />
+                </a>
+                <a
                   href="#team-technical"
                   onClick={() => setTeamsDropdownOpen(false)}
                   className="flex items-center justify-between px-4 py-3 text-xs border-b border-[#262626] hover:bg-[#141414] transition-colors"
@@ -87,17 +98,6 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({ onOpenJoinModal }) => 
                     <div className="text-[11px] text-neutral-400">Lead: Rahul Wakhale</div>
                   </div>
                   <span className="w-2.5 h-2.5 bg-[#FF3B8B]" />
-                </a>
-                <a
-                  href="#team-leadership"
-                  onClick={() => setTeamsDropdownOpen(false)}
-                  className="flex items-center justify-between px-4 py-3 text-xs border-b border-[#262626] hover:bg-[#141414] transition-colors"
-                >
-                  <div>
-                    <div className="font-semibold text-white">Leadership & Advisory</div>
-                    <div className="text-[11px] text-neutral-400">Vishwanath Barve • Ashwani Dwivedi Sir</div>
-                  </div>
-                  <span className="w-2.5 h-2.5 bg-[#FF5A00]" />
                 </a>
                 <a
                   href="#about"

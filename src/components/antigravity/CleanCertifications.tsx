@@ -6,7 +6,7 @@ import {
   CERTIFICATION_CATEGORIES,
 } from "@/data/certifications";
 import { Search, ExternalLink, Clock } from "lucide-react";
-import { StudioTile } from "@/components/studio/StudioMarks";
+import { StudioTile, StudioCornerCluster, StudioRibbon } from "@/components/studio/StudioMarks";
 
 export const CleanCertifications: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -36,8 +36,8 @@ export const CleanCertifications: React.FC = () => {
   };
 
   return (
-    <section id="certifications" className="bg-black border-b border-[#262626] scroll-mt-16">
-      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
+    <section id="certifications" className="bg-black scroll-mt-16">
+      <div className="max-w-[1440px] mx-auto border-x border-[#262626] px-5 sm:px-10 py-16 sm:py-20">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
           <div className="space-y-4 max-w-2xl">
@@ -50,11 +50,12 @@ export const CleanCertifications: React.FC = () => {
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
               Free Official AWS Badges & Certifications
             </h2>
+            <p className="text-sm sm:text-base text-neutral-400 max-w-xl leading-relaxed">
+              Earn globally recognized cloud credentials from AWS Skill Builder, AWS Educate,
+              and leading academic partners without exam fees.
+            </p>
           </div>
-          <p className="text-sm sm:text-base text-neutral-400 max-w-md leading-relaxed">
-            Earn globally recognized cloud credentials from AWS Skill Builder, AWS Educate,
-            and leading academic partners without exam fees.
-          </p>
+          <StudioCornerCluster variant="b" />
         </div>
 
         {/* Filter categories & Search */}
@@ -145,6 +146,9 @@ export const CleanCertifications: React.FC = () => {
           </div>
         )}
       </div>
+
+      {/* Full-Bleed Studio Ribbon Divider */}
+      <StudioRibbon label="05 // 100 Free Badges & Certs • IIT Jodhpur" offset={3} />
     </section>
   );
 };

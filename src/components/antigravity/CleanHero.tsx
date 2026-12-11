@@ -17,7 +17,7 @@ export const CleanHero: React.FC<CleanHeroProps> = ({ onOpenJoinModal }) => {
   return (
     <section className="relative w-full bg-black border-b border-[#262626] overflow-hidden">
       {/* Main Architectural Grid Container */}
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12">
+      <div className="max-w-[1440px] mx-auto border-x border-[#262626] grid grid-cols-1 lg:grid-cols-12">
         {/* Left Architectural Rail */}
         <div className="hidden lg:flex lg:col-span-1 border-r border-[#262626] flex-col justify-between py-8 items-center text-[11px] font-mono text-neutral-500 select-none">
           <span className="[writing-mode:vertical-rl] rotate-180 tracking-widest">
