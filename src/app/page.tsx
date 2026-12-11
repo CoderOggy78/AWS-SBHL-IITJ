@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import { CleanNavbar } from "@/components/antigravity/CleanNavbar";
 import { CleanHero } from "@/components/antigravity/CleanHero";
-import { CloudGuyAnimation } from "@/components/antigravity/CloudGuyAnimation";
 import { TeamFeatureShowcases } from "@/components/antigravity/TeamFeatureShowcases";
 import { CleanTeamDirectory } from "@/components/antigravity/CleanTeamDirectory";
 import { CleanCurriculum } from "@/components/antigravity/CleanCurriculum";
@@ -37,39 +36,36 @@ export default function HomePage() {
   return (
     <SmoothScroll>
       <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-[#6BE63E] selection:text-black">
-        {/* 1. Sleek Frosted Glass Top Navbar */}
+        {/* Top Architectural Studio Navbar */}
         <CleanNavbar onOpenJoinModal={() => setJoinModalOpen(true)} />
 
         <main className="flex-1 w-full overflow-x-hidden">
-          {/* 2. Futuristic Digital Flow Video Hero Section */}
+          {/* Hero: Lockup, Headline, ASCII Mountain & Checkerboard Mosaic */}
           <CleanHero onOpenJoinModal={() => setJoinModalOpen(true)} />
 
-          {/* 3. Interactive 3D Club Animation: Builder Sitting on Cloud */}
-          <CloudGuyAnimation />
-
-          {/* 4. 2-Column Team Feature Showcases with Neon Aura Glow Cards */}
+          {/* 01 // Four Chapter Squads Grid */}
           <TeamFeatureShowcases onOpenJoinModal={() => setJoinModalOpen(true)} />
 
-          {/* 5. Complete AWS SBG IITJ Team Directory */}
-          <CleanTeamDirectory />
-
-          {/* 6. Zero-to-Hero Cloud Curriculum Roadmap */}
+          {/* 02 // Zero-to-Hero Cloud Curriculum Roadmap */}
           <CleanCurriculum />
 
-          {/* 7. Free AWS Video Lectures & Masterclasses */}
+          {/* 03 // 50 Free AWS Video Lectures */}
           <AwsLecturesSection />
 
-          {/* 8. Seminal Cloud & Distributed Systems Research Papers + CLI Labs */}
+          {/* 04 // Seminal Cloud Research Papers + CLI Labs */}
           <CloudResearchPapers />
 
-          {/* 9. 100 Free Badges & Certifications Grid */}
+          {/* 05 // 100 Free Badges & Certifications */}
           <CleanCertifications />
+
+          {/* 06 // Complete 17-Member Chapter Directory */}
+          <CleanTeamDirectory />
         </main>
 
-        {/* 9. Sleek Obsidian Dark Footer */}
+        {/* Studio Footer */}
         <CleanFooter />
 
-        {/* 10. Community Onboarding Join Modal */}
+        {/* Community Onboarding Modal */}
         <CleanJoinModal
           isOpen={joinModalOpen}
           onClose={() => setJoinModalOpen(false)}

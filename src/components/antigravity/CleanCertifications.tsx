@@ -44,7 +44,7 @@ export const CleanCertifications: React.FC = () => {
             <div className="inline-flex items-center gap-3">
               <StudioTile color="blue" glyph="ring-4" size={32} />
               <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                07 // 100 Free Cloud Credentials
+                05 // 100 Free Cloud Credentials
               </span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">

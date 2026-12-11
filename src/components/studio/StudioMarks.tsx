@@ -282,6 +282,108 @@ export const SteppedBrandLockup: React.FC<{ className?: string }> = ({
 };
 
 /**
+ * Horizontal Lockup matching Reference Images 3 & 5:
+ * [aws] [5x5 Grid] [ Builder Group ] [ Indian Institute of Technology Jodhpur ]
+ */
+export const IitjStudioLockup: React.FC<{ className?: string }> = ({
+  className = "",
+}) => {
+  return (
+    <div className={`inline-flex flex-wrap items-stretch border border-[#262626] bg-black select-none max-w-full ${className}`}>
+      <div className="flex items-center px-3 py-2 border-r border-[#262626]">
+        <AwsWordmark width={34} />
+      </div>
+      <div className="flex items-center">
+        <BuilderGridMark size={44} className="h-full w-auto" />
+      </div>
+      <div className="bg-white text-black font-mono text-xs sm:text-sm font-medium px-4 sm:px-5 py-2.5 flex items-center whitespace-nowrap">
+        Builder Group
+      </div>
+      <div className="bg-[#6BE63E] text-black font-mono text-xs sm:text-sm font-medium px-4 sm:px-6 py-2.5 flex items-center">
+        Indian Institute of Technology Jodhpur
+      </div>
+    </div>
+  );
+};
+
+/**
+ * Signature ASCII Mountain & Sun Art from Reference Image 3
+ */
+export const AsciiMountainArt: React.FC<{ className?: string }> = ({
+  className = "",
+}) => {
+  const art = `                          .:####:
+                          #######
+                          #######
+                          .:####:
+              ::
+             ####
+            ######:         :##.
+           #########       :#####:
+          .###########:   :#########
+         :############## :###########:::.
+        :##############################:::::.
+       #################################::::::::
+      .#################################::::::::::
+     .#################################:::::::::::::.
+    :#################################::::::::::::::::.
+   :#################################:::::::::::::::::::
+  ##################################:::::::::::::::::::::..
+ .#################################::::::::::::::::::::......
+.#################################:::::::::::::::::::.........
+:#################################:::::::::::::::::............
+:#################################:::::::::::::::::..............`;
+
+  return (
+    <pre
+      className={`font-mono text-[8px] sm:text-[10px] leading-[1.15] text-white/90 select-none overflow-hidden ${className}`}
+      aria-hidden="true"
+    >
+      {art}
+    </pre>
+  );
+};
+
+/**
+ * Stepped Checkerboard StudioTile Mosaic from Reference Image 1 & 5
+ */
+export const StudioCheckerboardMosaic: React.FC<{ className?: string }> = ({
+  className = "",
+}) => {
+  return (
+    <div className={`grid grid-cols-5 gap-0 border border-[#262626] bg-black w-fit ${className}`}>
+      {/* Row 1 */}
+      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-black" />
+      <StudioTile color="green" glyph="metaball-diag" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-black" />
+      <StudioTile color="purple" glyph="bowtie" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+      <StudioTile color="pink" glyph="cross" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+
+      {/* Row 2 */}
+      <StudioTile color="pink" glyph="ring-4" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-black" />
+      <StudioTile color="blue" glyph="metaball-double" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-black" />
+      <StudioTile color="green" glyph="nodes-5" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+
+      {/* Row 3 */}
+      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-black" />
+      <StudioTile color="green" glyph="circle" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-black" />
+      <StudioTile color="purple" glyph="bowtie" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+      <StudioTile color="blue" glyph="metaball-double" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+
+      {/* Row 4 */}
+      <StudioTile color="orange" glyph="aperture" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-black" />
+      <StudioTile color="pink" glyph="cross" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+      <div className="w-12 h-12 sm:w-14 sm:h-14 bg-black" />
+      <StudioTile color="green" glyph="triangle-3" size={56} className="w-12 h-12 sm:w-14 sm:h-14" />
+    </div>
+  );
+};
+
+/**
  * Horizontal Tile Ribbon matching Image 3
  */
 export const StudioRibbon: React.FC<{ className?: string }> = ({

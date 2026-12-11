@@ -65,7 +65,7 @@ export const AwsLecturesSection: React.FC = () => {
             <div className="inline-flex items-center gap-3">
               <StudioTile color="green" glyph="arc" size={32} />
               <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                05 // 50 Curated Free YouTube Masterclasses • {isExpanded ? "Expanded" : "Click to Expand"}
+                03 // 50 Curated Free YouTube Masterclasses • {isExpanded ? "Expanded" : "Click to Expand"}
               </span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white flex items-center gap-3">

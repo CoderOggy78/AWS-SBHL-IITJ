@@ -83,7 +83,7 @@ export const CleanTeamDirectory: React.FC = () => {
             <div className="inline-flex items-center gap-3">
               <StudioTile color="green" glyph="cross" size={32} />
               <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
-                03 // Core Directory (2026–27) • {isExpanded ? "Expanded" : "Click to Expand"}
+                06 // Core Directory (2026–27) • {isExpanded ? "Expanded" : "Click to Expand"}
               </span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white flex items-center gap-3">
