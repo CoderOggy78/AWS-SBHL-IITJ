@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Terminal, Cloud, Sparkles } from "lucide-react";
+import { Terminal, Cloud } from "lucide-react";
 
 export const CloudGuyAnimation: React.FC = () => {
   const mountRef = useRef<HTMLDivElement | null>(null);

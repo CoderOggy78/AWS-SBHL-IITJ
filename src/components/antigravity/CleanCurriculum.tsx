@@ -17,7 +17,7 @@ export const CleanCurriculum: React.FC = () => {
             <Compass className="w-3.5 h-3.5 text-slate-400" />
             Curriculum Roadmap 2026-27
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
+          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
             Zero-to-Hero Cloud Curriculum
           </h2>
           <p className="mt-3 text-base text-slate-300">
@@ -39,14 +39,14 @@ export const CleanCurriculum: React.FC = () => {
               }`}
             >
               <div className="flex items-center justify-between text-xs font-mono mb-2">
-                <span className={selectedPhase === idx ? "text-white font-bold" : "text-slate-400 font-bold"}>
+                <span className={selectedPhase === idx ? "text-white font-semibold" : "text-slate-400 font-semibold"}>
                   Phase 0{idx + 1}
                 </span>
                 <span className={selectedPhase === idx ? "text-slate-300" : "text-slate-500"}>
                   {stage.estimatedWeeks}
                 </span>
               </div>
-              <h4 className="text-sm font-bold mb-1 text-white line-clamp-1">
+              <h4 className="text-sm font-semibold mb-1 text-white line-clamp-1">
                 {stage.title.split(": ")[1] || stage.title}
               </h4>
               <p className={`text-xs line-clamp-2 ${selectedPhase === idx ? "text-slate-300" : "text-slate-400"}`}>
@@ -66,7 +66,7 @@ export const CleanCurriculum: React.FC = () => {
                 </span>
               </div>
 
-              <h3 className="text-2xl sm:text-3xl font-bold text-white">
+              <h3 className="text-2xl sm:text-3xl font-semibold text-white">
                 {current.title}
               </h3>
 
@@ -75,7 +75,7 @@ export const CleanCurriculum: React.FC = () => {
               </p>
 
               <div>
-                <div className="text-xs font-mono uppercase text-slate-300 font-semibold mb-3">
+                <div className="text-xs font-mono text-slate-300 font-semibold mb-3">
                   Core Skills & Topics
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -89,14 +89,14 @@ export const CleanCurriculum: React.FC = () => {
               </div>
 
               <div className="p-4 rounded-xl bg-[#040814] border border-white/10 text-xs text-slate-300">
-                <span className="font-bold text-white">Milestone Checkpoint: </span>
+                <span className="font-semibold text-white">Milestone Checkpoint: </span>
                 {current.checkpoint}
               </div>
             </div>
 
             <div className="lg:col-span-5 space-y-5">
               <div className="p-5 rounded-xl bg-[#040814] border border-white/10">
-                <div className="text-xs font-mono uppercase text-slate-300 font-semibold mb-3">
+                <div className="text-xs font-mono text-slate-300 font-semibold mb-3">
                   Featured AWS Services
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -112,10 +112,10 @@ export const CleanCurriculum: React.FC = () => {
               </div>
 
               <div className="p-5 rounded-xl bg-[#040814] border border-white/10">
-                <div className="text-xs font-mono uppercase text-slate-300 font-semibold mb-3">
+                <div className="text-xs font-mono text-slate-300 font-semibold mb-3">
                   Recommended Credential
                 </div>
-                <div className="text-sm font-bold text-white">
+                <div className="text-sm font-semibold text-white">
                   {current.recommendedCert}
                 </div>
               </div>

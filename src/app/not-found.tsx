@@ -17,10 +17,10 @@ export default function NotFound() {
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs font-mono text-rose-400 uppercase tracking-widest">
-            KERNEL PANIC // 404 NOT FOUND
+          <span className="text-xs font-mono text-rose-400">
+            Kernel Panic // 404 Not Found
           </span>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+          <h1 className="text-2xl sm:text-3xl font-semibold text-white">
             Unmapped Cloud Route
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 leading-relaxed font-mono">
@@ -40,7 +40,7 @@ export default function NotFound() {
 
         <Link
           href="/"
-          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-medium text-xs shadow-lg shadow-sky-500/25 transition-all"
+          className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-950 font-semibold text-xs transition-colors"
         >
           <RotateCcw className="w-4 h-4" />
           <span>Reboot AWS Builder OS</span>

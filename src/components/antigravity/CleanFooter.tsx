@@ -22,7 +22,7 @@ export const CleanFooter: React.FC = () => {
                 <BuilderChip size={26} variant="cyan" />
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-white text-base tracking-tight">
+                <span className="font-semibold text-white text-base tracking-tight">
                   AWS Student Builder Group IITJ
                 </span>
                 <span className="text-[11px] font-mono text-slate-400">
@@ -65,7 +65,7 @@ export const CleanFooter: React.FC = () => {
 
           {/* Col 2: SBG Teams */}
           <div>
-            <div className="font-mono text-slate-300 text-xs uppercase font-semibold mb-3 tracking-wider">
+            <div className="font-mono text-slate-300 text-xs font-semibold mb-3">
               SBG Teams
             </div>
             <ul className="space-y-2 text-slate-400">
@@ -99,7 +99,7 @@ export const CleanFooter: React.FC = () => {
 
           {/* Col 3: Academic & Community Links */}
           <div>
-            <div className="font-mono text-slate-300 text-xs uppercase font-semibold mb-3 tracking-wider">
+            <div className="font-mono text-slate-300 text-xs font-semibold mb-3">
               Resources & Institute
             </div>
             <ul className="space-y-2 text-slate-400">

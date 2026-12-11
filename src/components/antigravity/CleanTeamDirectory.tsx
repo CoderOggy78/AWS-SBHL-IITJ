@@ -9,7 +9,6 @@ import {
   Share2,
   Search,
   Mail,
-  Sparkles,
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
@@ -80,10 +79,10 @@ export const CleanTeamDirectory: React.FC = () => {
           title="Click to toggle team directory"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono text-slate-300 bg-slate-900 border border-white/10 mb-3 group-hover:border-white/20 transition-colors">
-            <Sparkles className="w-3.5 h-3.5 text-slate-400" />
+            <Users className="w-3.5 h-3.5 text-slate-400" />
             Core Directory (2026-27) • {isExpanded ? "Expanded" : "Click to Expand"}
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white flex items-center justify-center gap-3">
+          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white flex items-center justify-center gap-3">
             <span>AWS SBG IITJ Leadership & Team Directory</span>
             <span className="inline-flex p-1.5 rounded-lg bg-white/5 text-slate-300 group-hover:text-white transition-colors">
               <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />

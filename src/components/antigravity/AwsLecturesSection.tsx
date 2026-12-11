@@ -292,7 +292,7 @@ export const AwsLecturesSection: React.FC = () => {
               <div className="mt-10 text-center">
                 <button
                   onClick={() => setVisibleCount((prev) => prev + 12)}
-                  className="ag-btn-black text-xs sm:text-sm px-8 py-3 cursor-pointer shadow-lg hover:scale-102 transition-all"
+                  className="ag-btn-black text-xs sm:text-sm px-8 py-3 cursor-pointer transition-colors"
                 >
                   <span>Load More Lectures ({filteredLectures.length - visibleCount} remaining)</span>
                 </button>
@@ -306,7 +306,7 @@ export const AwsLecturesSection: React.FC = () => {
                   setIsExpanded(false);
                   document.getElementById("lectures")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="ag-btn-light text-xs sm:text-sm px-6 py-2.5 inline-flex items-center gap-2 cursor-pointer shadow-xs hover:border-cyan-400/50"
+                className="ag-btn-light text-xs sm:text-sm px-6 py-2.5 inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>Collapse Lecture Library</span>
                 <ChevronUp className="w-4 h-4" />
@@ -380,14 +380,14 @@ export const AwsLecturesSection: React.FC = () => {
                 </p>
 
                 <div>
-                  <div className="text-xs font-mono uppercase text-cyan-400 font-semibold mb-2">
+                  <div className="text-xs font-mono text-slate-300 font-semibold mb-2">
                     Key Topics Covered
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {activeLecture.topics.map((t, idx) => (
                       <span
                         key={idx}
-                        className="px-2.5 py-1 rounded-md text-xs font-mono bg-cyan-950/40 text-cyan-300 border border-cyan-500/20"
+                        className="px-2.5 py-1 rounded-md text-xs font-mono bg-white/5 text-slate-300 border border-white/10"
                       >
                         {t}
                       </span>

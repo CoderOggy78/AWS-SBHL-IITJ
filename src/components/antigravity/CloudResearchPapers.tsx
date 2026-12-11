@@ -9,7 +9,6 @@ import {
   Copy,
   Check,
   Search,
-  Sparkles,
   Layers,
   Cpu,
   ShieldCheck,
@@ -167,8 +166,8 @@ export const CloudResearchPapers: React.FC = () => {
 
                   {/* Key Takeaways */}
                   <div className="space-y-2 pt-1">
-                    <div className="text-xs font-mono font-semibold text-slate-300 uppercase tracking-wide flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-slate-400" />
+                    <div className="text-xs font-mono font-semibold text-slate-300 flex items-center gap-1.5">
+                      <Layers className="w-3.5 h-3.5 text-slate-400" />
                       Core Architecture Principles
                     </div>
                     <ul className="space-y-1.5">
@@ -265,7 +264,7 @@ export const CloudResearchPapers: React.FC = () => {
         {/* Semester-wise Builder Reading Track Banner */}
         <div className="mt-16 rounded-2xl p-8 bg-[#070c18] border border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
-            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-300 uppercase tracking-wide">
+            <div className="inline-flex items-center gap-1.5 text-xs font-mono font-semibold text-slate-300">
               <Cpu className="w-4 h-4 text-slate-400" />
               AWS SBG IITJ Academic Reading Groups
             </div>
