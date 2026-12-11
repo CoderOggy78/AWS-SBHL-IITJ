@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { BuilderChip } from "@/components/ui/Logo";
+import { AwsWordmark, BuilderGridMark } from "@/components/studio/StudioMarks";
 import { SOCIAL_LINKS } from "@/config/socials";
 import { ExternalLink, ArrowUp, MessageCircle, Mail } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/BrandIcons";
@@ -12,21 +12,20 @@ export const CleanFooter: React.FC = () => {
   };
 
   return (
-    <footer id="about" className="border-t border-white/10 bg-[#02050c] text-slate-400 text-xs font-sans">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <footer id="about" className="border-t border-[#262626] bg-black text-neutral-400 text-xs font-sans">
+      <div className="max-w-[1440px] mx-auto px-6 sm:px-10 py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 mb-12">
           {/* Col 1: Brand & Bio */}
           <div className="col-span-2 space-y-4">
-            <div className="flex items-center gap-2.5">
-              <div className="p-1 rounded-lg bg-white/5 border border-white/10">
-                <BuilderChip size={26} variant="cyan" />
-              </div>
+            <div className="flex items-center gap-3">
+              <AwsWordmark width={34} />
+              <BuilderGridMark size={32} />
               <div className="flex flex-col">
-                <span className="font-semibold text-white text-base tracking-tight">
-                  AWS Student Builder Group IITJ
+                <span className="font-mono font-semibold text-white text-sm tracking-tight">
+                  Student Builder Group
                 </span>
-                <span className="text-[11px] font-mono text-slate-400">
-                  IIT Jodhpur Chapter • 2026-27
+                <span className="text-[11px] font-mono text-[#6BE63E]">
+                  IIT Jodhpur • 2026–27
                 </span>
               </div>
             </div>

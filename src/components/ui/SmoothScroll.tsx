@@ -135,10 +135,10 @@ export const SmoothScroll: React.FC<SmoothScrollProps> = ({ children }) => {
       >
         <button
           onClick={scrollToTop}
-          className="group flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-white/10 shadow-lg backdrop-blur-md transition-colors cursor-pointer text-xs font-mono"
+          className="group flex items-center gap-1.5 px-3 py-2 bg-black hover:bg-[#6BE63E] text-neutral-300 hover:text-black border border-[#262626] hover:border-[#6BE63E] transition-colors cursor-pointer text-xs font-mono"
           aria-label="Scroll back to top"
         >
-          <ArrowUp className="w-3.5 h-3.5 text-slate-400 group-hover:text-white transition-colors" />
+          <ArrowUp className="w-3.5 h-3.5 text-neutral-400 group-hover:text-black transition-colors" />
           <span>Top</span>
         </button>
       </div>

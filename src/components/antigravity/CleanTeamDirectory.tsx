@@ -12,6 +12,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from "lucide-react";
+import { StudioTile } from "@/components/studio/StudioMarks";
 
 export const CleanTeamDirectory: React.FC = () => {
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
@@ -70,34 +71,38 @@ export const CleanTeamDirectory: React.FC = () => {
   };
 
   return (
-    <section id="directory" className="py-24 bg-[#030712] border-t border-white/10 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="directory" className="bg-black border-b border-[#262626] scroll-mt-16">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
         {/* Section Header */}
         <div
           onClick={() => setIsExpanded(!isExpanded)}
-          className="text-center max-w-3xl mx-auto mb-10 cursor-pointer select-none group"
+          className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10 cursor-pointer select-none group"
           title="Click to toggle team directory"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono text-slate-300 bg-slate-900 border border-white/10 mb-3 group-hover:border-white/20 transition-colors">
-            <Users className="w-3.5 h-3.5 text-slate-400" />
-            Core Directory (2026-27) • {isExpanded ? "Expanded" : "Click to Expand"}
+          <div className="space-y-4 max-w-2xl">
+            <div className="inline-flex items-center gap-3">
+              <StudioTile color="green" glyph="cross" size={32} />
+              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
+                03 // Core Directory (2026–27) • {isExpanded ? "Expanded" : "Click to Expand"}
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white flex items-center gap-3">
+              <span>Leadership & Team Directory</span>
+              <span className="inline-flex p-2 bg-[#0a0a0a] border border-[#262626] text-neutral-300 group-hover:border-white transition-colors">
+                <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
+              </span>
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white flex items-center justify-center gap-3">
-            <span>AWS SBG IITJ Leadership & Team Directory</span>
-            <span className="inline-flex p-1.5 rounded-lg bg-white/5 text-slate-300 group-hover:text-white transition-colors">
-              <ChevronDown className={`w-5 h-5 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
-            </span>
-          </h2>
-          <p className="mt-3 text-base text-slate-300">
-            Meet the student organizers, technical builders, and creative leads spearheading
-            the chapter at Indian Institute of Technology Jodhpur.
+          <p className="text-sm sm:text-base text-neutral-400 max-w-md leading-relaxed">
+            Meet the 17 student organizers, technical builders, and creative leads spearheading
+            the chapter at IIT Jodhpur.
           </p>
         </div>
 
         {/* Category Filters, Search & Expand Controls */}
-        <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-8 bg-[#060b17] p-3.5 sm:p-4 rounded-2xl border border-white/10 shadow-xl">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-8 bg-[#0a0a0a] p-3 border border-[#262626]">
           {/* Category Tabs */}
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full lg:w-auto pb-2 lg:pb-0 no-scrollbar">
+          <div className="flex items-center gap-0 overflow-x-auto w-full lg:w-auto no-scrollbar border border-[#262626] bg-black">
             {categories.map((cat) => {
               const Icon = cat.icon;
               const isActive = selectedCategory === cat.id;
@@ -105,21 +110,15 @@ export const CleanTeamDirectory: React.FC = () => {
                 <button
                   key={cat.id}
                   onClick={() => handleCategoryClick(cat.id)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors flex items-center gap-2 border cursor-pointer shrink-0 ${
+                  className={`px-3.5 py-2 text-xs font-mono font-medium whitespace-nowrap transition-colors flex items-center gap-2 border-r last:border-r-0 border-[#262626] cursor-pointer shrink-0 ${
                     isActive
-                      ? "bg-white text-slate-950 border-white/20 shadow-sm"
-                      : "bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/10 hover:text-white"
+                      ? "bg-[#6BE63E] text-black font-semibold"
+                      : "text-neutral-400 hover:bg-[#141414] hover:text-white"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{cat.label}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-md font-mono ${
-                      isActive
-                        ? "bg-black/10 text-slate-900"
-                        : "bg-white/10 text-slate-300"
-                    }`}
-                  >
+                  <span className={`text-[10px] tabular-nums ${isActive ? "text-black/75" : "text-neutral-500"}`}>
                     {cat.count}
                   </span>
                 </button>
@@ -130,7 +129,7 @@ export const CleanTeamDirectory: React.FC = () => {
           {/* Search bar & Expand / Collapse Toggle Button */}
           <div className="flex items-center gap-3 w-full lg:w-auto justify-end">
             <div className="relative flex-1 sm:w-64">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="text"
                 value={searchQuery}
@@ -139,15 +138,14 @@ export const CleanTeamDirectory: React.FC = () => {
                   setSearchQuery(e.target.value);
                   if (!isExpanded) setIsExpanded(true);
                 }}
-                placeholder="Search member or focus..."
-                className="w-full bg-[#030712] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-white/30 transition-colors"
+                placeholder="Search member or focus"
+                className="w-full bg-black border border-[#262626] pl-10 pr-4 py-2 text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-white transition-colors"
               />
             </div>
 
-            {/* Toggle Button */}
             <button
               onClick={() => setIsExpanded(!isExpanded)}
-              className="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-colors flex items-center gap-2 border bg-white/5 hover:bg-white/10 text-slate-200 border-white/10 cursor-pointer shrink-0"
+              className="px-3.5 py-2 text-xs font-mono font-semibold transition-colors flex items-center gap-2 border bg-black hover:bg-[#141414] text-white border-[#262626] cursor-pointer shrink-0"
             >
               <span>{isExpanded ? "Collapse" : "Expand Roster"}</span>
               <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? "rotate-180" : ""}`} />
@@ -159,40 +157,38 @@ export const CleanTeamDirectory: React.FC = () => {
         {!isExpanded && (
           <div
             onClick={() => setIsExpanded(true)}
-            className="p-6 sm:p-8 rounded-2xl bg-[#070c18] border border-white/10 hover:border-white/20 cursor-pointer transition-colors group flex flex-col sm:flex-row items-center justify-between gap-6"
+            className="p-6 sm:p-8 bg-[#0a0a0a] border border-[#262626] hover:border-white cursor-pointer transition-colors group flex flex-col sm:flex-row items-center justify-between gap-6"
           >
             <div className="flex items-center gap-4 text-left">
-              {/* Avatar stack preview of leads */}
-              <div className="flex -space-x-2 overflow-hidden shrink-0">
-                <div className="w-10 h-10 rounded-full bg-slate-800 text-slate-200 flex items-center justify-center font-bold text-xs font-mono border-2 border-[#030712]">
-                  VB
-                </div>
-                <div className="w-10 h-10 rounded-full bg-slate-800 text-slate-200 flex items-center justify-center font-bold text-xs font-mono border-2 border-[#030712]">
-                  AD
-                </div>
-                <div className="w-10 h-10 rounded-full bg-slate-800 text-slate-200 flex items-center justify-center font-bold text-xs font-mono border-2 border-[#030712]">
-                  QA
-                </div>
-                <div className="w-10 h-10 rounded-full bg-slate-800 text-slate-200 flex items-center justify-center font-bold text-xs font-mono border-2 border-[#030712]">
-                  BS
-                </div>
-                <div className="w-10 h-10 rounded-full bg-slate-800 text-slate-200 flex items-center justify-center font-bold text-xs font-mono border-2 border-[#030712]">
-                  RW
-                </div>
+              <div className="flex -space-x-1 overflow-hidden shrink-0">
+                {[
+                  { init: "VB", bg: "bg-[#FF5A00]" },
+                  { init: "AD", bg: "bg-white" },
+                  { init: "QA", bg: "bg-[#A855F7]" },
+                  { init: "BS", bg: "bg-[#007BFF]" },
+                  { init: "RW", bg: "bg-[#FF3B8B]" },
+                ].map((item) => (
+                  <div
+                    key={item.init}
+                    className={`w-10 h-10 ${item.bg} text-black flex items-center justify-center font-semibold text-xs font-mono border border-black`}
+                  >
+                    {item.init}
+                  </div>
+                ))}
               </div>
 
               <div>
-                <h4 className="text-base sm:text-lg font-bold text-white transition-colors">
+                <h4 className="text-base sm:text-lg font-semibold text-white">
                   All 17 Members & Team Leads at IIT Jodhpur
                 </h4>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Leadership & Advisory (2) • Community Management (5) • Technical Team (5) • Social Media (5)
+                <p className="text-xs text-neutral-400 font-mono mt-1">
+                  Leadership (2) • Community (5) • Technical (5) • Social Media (5)
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-200 bg-white/5 group-hover:bg-white/10 px-4 py-2.5 rounded-xl border border-white/10 transition-colors shrink-0">
-              <span>View full directory</span>
+            <div className="flex items-center gap-2 text-xs font-mono font-semibold text-black bg-[#6BE63E] group-hover:bg-white px-4 py-2.5 transition-colors shrink-0">
+              <span>View Full Directory</span>
               <ChevronDown className="w-4 h-4" />
             </div>
           </div>
@@ -200,30 +196,27 @@ export const CleanTeamDirectory: React.FC = () => {
 
         {/* Expanded Member Cards Grid */}
         {isExpanded && (
-          <div className="animate-in fade-in duration-200">
-            <div className="flex items-center justify-between text-xs text-slate-400 mb-6 font-mono px-1">
+          <div>
+            <div className="flex items-center justify-between text-xs text-neutral-400 mb-6 font-mono px-1">
               <span>Showing {filteredMembers.length} of {TEAM_MEMBERS.length} members ({selectedCategory})</span>
               <button
                 onClick={() => setIsExpanded(false)}
-                className="text-slate-300 hover:text-white font-semibold flex items-center gap-1 cursor-pointer transition-colors"
+                className="text-neutral-300 hover:text-white font-semibold flex items-center gap-1 cursor-pointer transition-colors"
               >
                 <span>Collapse Roster</span>
                 <ChevronUp className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#262626]">
               {filteredMembers.map((member) => (
                 <div
                   key={member.id}
-                  className="bg-[#070c18] border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors group"
+                  className="bg-[#0a0a0a] border-r border-b border-[#262626] p-6 flex flex-col justify-between hover:bg-[#101010] transition-colors"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-3 mb-4">
-                      {/* Initials Avatar */}
-                      <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center font-bold text-sm font-mono bg-slate-800 text-slate-200 border border-white/10"
-                      >
+                      <div className="w-11 h-11 flex items-center justify-center font-semibold text-sm font-mono bg-black text-[#6BE63E] border border-[#262626]">
                         {member.name
                           .split(" ")
                           .map((n) => n[0])
@@ -231,31 +224,29 @@ export const CleanTeamDirectory: React.FC = () => {
                           .join("")}
                       </div>
 
-                      <span
-                        className="px-2.5 py-0.5 rounded-md text-[11px] font-mono font-medium border bg-white/5 text-slate-300 border-white/10"
-                      >
+                      <span className="px-2.5 py-1 text-[11px] font-mono font-medium border bg-black text-neutral-300 border-[#262626]">
                         {member.tier || "Core Team"}
                       </span>
                     </div>
 
-                    <h3 className="text-lg font-bold text-white transition-colors">
+                    <h3 className="text-lg font-semibold text-white">
                       {member.name}
                     </h3>
-                    <div className="text-xs font-semibold text-slate-300 mt-0.5">
+                    <div className="text-xs font-medium text-[#6BE63E] font-mono mt-0.5">
                       {member.role}
                     </div>
-                    <div className="text-[11px] text-slate-400 font-mono mt-0.5">
+                    <div className="text-[11px] text-neutral-400 font-mono mt-0.5">
                       {member.department || member.category}
                     </div>
 
                     {member.bio && (
-                      <p className="mt-3 text-xs text-slate-300 line-clamp-3 leading-relaxed">
+                      <p className="mt-3 text-xs text-neutral-400 line-clamp-3 leading-relaxed">
                         {member.bio}
                       </p>
                     )}
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-white/10">
+                  <div className="mt-5 pt-4 border-t border-[#262626]">
                     <div className="flex flex-wrap gap-1.5 mb-3">
                       {member.focusAreas.slice(0, 3).map((focus, idx) => (
                         <span

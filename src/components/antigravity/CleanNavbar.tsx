@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { ChevronDown, Menu, X, Tv } from "lucide-react";
-import { BuilderChip } from "@/components/ui/Logo";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { AwsWordmark, BuilderGridMark } from "@/components/studio/StudioMarks";
 
 interface CleanNavbarProps {
   onOpenJoinModal: () => void;
@@ -13,24 +13,28 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({ onOpenJoinModal }) => 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-[#030712]/90 backdrop-blur-xl border-b border-white/10 transition-colors">
-      <div className="max-w-7xl 2xl:max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between gap-4">
-        {/* Left: Brand Logo */}
+    <header className="sticky top-0 z-40 bg-black/95 backdrop-blur-md border-b border-[#262626]">
+      <div className="max-w-[1440px] mx-auto flex items-stretch justify-between h-16">
+        {/* Left: Studio Corner Cell matching Reference Image 5 */}
         <a
           href="#"
-          className="flex items-center gap-2.5 group focus:outline-none shrink-0 mr-3 xl:mr-6"
+          className="flex items-center gap-3 px-4 sm:px-6 border-r border-[#262626] group focus:outline-none shrink-0 hover:bg-[#0a0a0a] transition-colors"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <div className="relative flex items-center justify-center p-1.5 rounded-lg bg-white/5 border border-white/10 group-hover:border-white/25 transition-colors">
-            <BuilderChip size={22} variant="cyan" />
+          <AwsWordmark width={34} />
+          <BuilderGridMark size={32} />
+          <div className="hidden sm:flex flex-col leading-none pl-1">
+            <span className="font-mono text-xs font-semibold text-white tracking-tight">
+              Student Builder Group
+            </span>
+            <span className="font-mono text-[11px] text-[#6BE63E] mt-0.5">
+              IIT Jodhpur
+            </span>
           </div>
-          <span className="font-semibold text-base sm:text-lg tracking-tight text-white group-hover:text-slate-200 transition-colors whitespace-nowrap">
-            AWS Student Builder Group IITJ
-          </span>
         </a>
 
         {/* Center: Desktop Navigation Links */}
-        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-normal text-slate-300">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-8 px-6 text-xs font-mono text-neutral-300">
           {/* Teams Dropdown */}
           <div
             className="relative"
@@ -39,174 +43,173 @@ export const CleanNavbar: React.FC<CleanNavbarProps> = ({ onOpenJoinModal }) => 
           >
             <button
               onClick={() => setTeamsDropdownOpen(!teamsDropdownOpen)}
-              className="flex items-center gap-1 hover:text-white py-2 focus:outline-none cursor-pointer transition-colors"
+              className="flex items-center gap-1.5 hover:text-white py-2 focus:outline-none cursor-pointer transition-colors"
             >
               <span>Teams</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                  teamsDropdownOpen ? "rotate-180 text-white" : "text-slate-400"
+                  teamsDropdownOpen ? "rotate-180 text-[#6BE63E]" : "text-neutral-500"
                 }`}
               />
             </button>
 
             {teamsDropdownOpen && (
-              <div className="absolute top-full left-0 mt-1 w-64 p-2 bg-slate-900/95 backdrop-blur-xl rounded-xl border border-white/10 shadow-2xl animate-in fade-in duration-100">
+              <div className="absolute top-full left-0 mt-0 w-72 bg-[#0a0a0a] border border-[#262626] shadow-2xl">
                 <a
                   href="#team-technical"
                   onClick={() => setTeamsDropdownOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                  className="flex items-center justify-between px-4 py-3 text-xs border-b border-[#262626] hover:bg-[#141414] transition-colors"
                 >
-                  <div className="font-semibold text-white">Technical Team</div>
-                  <div className="text-[11px] text-slate-400">Lead: Bishal Saha</div>
+                  <div>
+                    <div className="font-semibold text-white">Technical Team</div>
+                    <div className="text-[11px] text-neutral-400">Lead: Bishal Saha</div>
+                  </div>
+                  <span className="w-2.5 h-2.5 bg-[#007BFF]" />
                 </a>
                 <a
                   href="#team-community"
                   onClick={() => setTeamsDropdownOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                  className="flex items-center justify-between px-4 py-3 text-xs border-b border-[#262626] hover:bg-[#141414] transition-colors"
                 >
-                  <div className="font-semibold text-white">Community Management</div>
-                  <div className="text-[11px] text-slate-400">Lead: Quazi Arqam</div>
+                  <div>
+                    <div className="font-semibold text-white">Community Management</div>
+                    <div className="text-[11px] text-neutral-400">Lead: Quazi Arqam</div>
+                  </div>
+                  <span className="w-2.5 h-2.5 bg-[#A855F7]" />
                 </a>
                 <a
                   href="#team-social"
                   onClick={() => setTeamsDropdownOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                  className="flex items-center justify-between px-4 py-3 text-xs border-b border-[#262626] hover:bg-[#141414] transition-colors"
                 >
-                  <div className="font-semibold text-white">Social Media Team</div>
-                  <div className="text-[11px] text-slate-400">Lead: Rahul Wakhale</div>
+                  <div>
+                    <div className="font-semibold text-white">Social Media Team</div>
+                    <div className="text-[11px] text-neutral-400">Lead: Rahul Wakhale</div>
+                  </div>
+                  <span className="w-2.5 h-2.5 bg-[#FF3B8B]" />
                 </a>
                 <a
                   href="#team-leadership"
                   onClick={() => setTeamsDropdownOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors"
+                  className="flex items-center justify-between px-4 py-3 text-xs border-b border-[#262626] hover:bg-[#141414] transition-colors"
                 >
-                  <div className="font-semibold text-white">Leadership & Advisory</div>
-                  <div className="text-[11px] text-slate-400">Vishwanath Barve • Ashwani Dwivedi Sir</div>
+                  <div>
+                    <div className="font-semibold text-white">Leadership & Advisory</div>
+                    <div className="text-[11px] text-neutral-400">Vishwanath Barve • Ashwani Dwivedi Sir</div>
+                  </div>
+                  <span className="w-2.5 h-2.5 bg-[#FF5A00]" />
                 </a>
                 <a
                   href="#about"
                   onClick={() => setTeamsDropdownOpen(false)}
-                  className="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors border-t border-white/10 mt-1 pt-2"
+                  className="flex items-center justify-between px-4 py-3 text-xs hover:bg-[#141414] transition-colors"
                 >
-                  <div className="font-semibold text-white">About IITJ Chapter</div>
-                  <div className="text-[11px] text-slate-400">Campus Cloud Excellence</div>
+                  <div>
+                    <div className="font-semibold text-white">About IITJ Chapter</div>
+                    <div className="text-[11px] text-neutral-400">Campus Cloud Excellence</div>
+                  </div>
+                  <span className="w-2.5 h-2.5 bg-[#6BE63E]" />
                 </a>
               </div>
             )}
           </div>
 
-          <a href="#lectures" className="hover:text-white transition-colors text-slate-300 flex items-center gap-1.5">
-            <Tv className="w-3.5 h-3.5 text-slate-400" />
-            <span>Free Lectures</span>
+          <a href="#lectures" className="hover:text-white transition-colors">
+            Lectures
           </a>
-
-          <a href="#curriculum" className="hover:text-white transition-colors text-slate-300">
+          <a href="#curriculum" className="hover:text-white transition-colors">
             Curriculum
           </a>
-
-          <a href="#research" className="hover:text-white transition-colors text-slate-300">
+          <a href="#research" className="hover:text-white transition-colors">
             Research
           </a>
-
-          <a href="#certifications" className="hover:text-white transition-colors text-slate-300">
+          <a href="#certifications" className="hover:text-white transition-colors">
             Certifications
           </a>
-
-          <a href="#directory" className="hover:text-white transition-colors text-slate-300">
+          <a href="#directory" className="hover:text-white transition-colors">
             Directory
           </a>
         </nav>
 
-        {/* Right: Join Button without download icon */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right: Studio Action Cell */}
+        <div className="flex items-stretch shrink-0 border-l border-[#262626]">
           <button
             onClick={onOpenJoinModal}
-            className="ag-btn-black text-xs sm:text-sm font-semibold tracking-tight px-5 py-2.5"
+            className="bg-[#6BE63E] hover:bg-white text-black font-mono text-xs sm:text-sm font-semibold px-5 sm:px-7 flex items-center justify-center transition-colors cursor-pointer"
           >
-            <span>Join AWS SBG</span>
+            Join AWS SBG
           </button>
 
           {/* Mobile hamburger */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-slate-300 hover:text-white focus:outline-none"
+            className="lg:hidden px-4 border-l border-[#262626] text-neutral-300 hover:text-white hover:bg-[#0a0a0a] focus:outline-none cursor-pointer"
             aria-label="Toggle navigation menu"
           >
-            {mobileMenuOpen ? <X className="w-5 h-5 text-cyan-400" /> : <Menu className="w-5 h-5" />}
+            {mobileMenuOpen ? <X className="w-5 h-5 text-[#6BE63E]" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-cyan-500/20 bg-[#070e20] px-5 pt-3 pb-6 space-y-3">
+        <div className="lg:hidden border-b border-[#262626] bg-[#0a0a0a] divide-y divide-[#262626] font-mono text-xs">
           <a
             href="#lectures"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-bold text-cyan-400 py-1"
+            className="block px-5 py-3.5 text-[#6BE63E] font-semibold"
           >
-            Free AWS Lectures (YouTube Library)
+            Free AWS Lectures (50 Courses)
           </a>
           <a
             href="#team-technical"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-medium text-slate-200 py-1"
+            className="block px-5 py-3.5 text-neutral-200"
           >
-            Technical Team (Lead: Bishal Saha)
+            Technical Team (Bishal Saha)
           </a>
           <a
             href="#team-community"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-medium text-slate-200 py-1"
+            className="block px-5 py-3.5 text-neutral-200"
           >
-            Community Management (Lead: Quazi Arqam)
+            Community Management (Quazi Arqam)
           </a>
           <a
             href="#team-social"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-medium text-slate-200 py-1"
+            className="block px-5 py-3.5 text-neutral-200"
           >
-            Social Media Team (Lead: Rahul Wakhale)
-          </a>
-          <a
-            href="#team-leadership"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-medium text-slate-200 py-1"
-          >
-            Leadership & Advisory
+            Social Media Team (Rahul Wakhale)
           </a>
           <a
             href="#curriculum"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-medium text-slate-200 py-1"
+            className="block px-5 py-3.5 text-neutral-200"
           >
             Curriculum Roadmap
           </a>
           <a
             href="#research"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-medium text-slate-200 py-1"
+            className="block px-5 py-3.5 text-neutral-200"
           >
             Research Papers & CLI Labs
           </a>
           <a
             href="#certifications"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-sm font-medium text-slate-200 py-1"
+            className="block px-5 py-3.5 text-neutral-200"
           >
-            100 Free Badges & Certs
+            100 Free Badges & Certifications
           </a>
-          <div className="pt-2">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenJoinModal();
-              }}
-              className="ag-btn-black w-full py-2.5 text-sm"
-            >
-              Join AWS Student Builder Group
-            </button>
-          </div>
+          <a
+            href="#directory"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block px-5 py-3.5 text-neutral-200"
+          >
+            All 17 Members Directory
+          </a>
         </div>
       )}
     </header>

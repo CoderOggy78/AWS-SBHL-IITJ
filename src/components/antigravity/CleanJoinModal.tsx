@@ -2,7 +2,7 @@
 
 import React from "react";
 import { SOCIAL_LINKS } from "@/config/socials";
-import { BuilderChip } from "@/components/ui/Logo";
+import { AwsWordmark, BuilderGridMark } from "@/components/studio/StudioMarks";
 import { X, MessageCircle, ExternalLink, CheckCircle2 } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/BrandIcons";
 
@@ -15,28 +15,27 @@ export const CleanJoinModal: React.FC<CleanJoinModalProps> = ({ isOpen, onClose 
   if (!isOpen) return null;
 
   return (
-    <div data-lenis-prevent className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl animate-in fade-in duration-200">
-      <div data-lenis-prevent className="relative w-full max-w-lg bg-[#070c18] p-6 sm:p-8 rounded-2xl border border-white/10 shadow-2xl text-white">
+    <div data-lenis-prevent className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+      <div data-lenis-prevent className="relative w-full max-w-lg bg-[#0a0a0a] p-6 sm:p-8 border border-[#262626] shadow-2xl text-white">
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-2 text-neutral-400 hover:text-white hover:bg-[#141414] border border-transparent hover:border-[#262626] transition-colors cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Modal Header */}
-        <div className="flex items-center gap-3 mb-3">
-          <div className="p-1 rounded-lg bg-white/5 border border-white/10">
-            <BuilderChip size={30} variant="cyan" />
-          </div>
+        <div className="flex items-center gap-3 mb-4">
+          <AwsWordmark width={32} />
+          <BuilderGridMark size={30} />
           <div>
-            <h3 className="text-xl font-bold text-white">
-              Join AWS Student Builder Group IITJ
+            <h3 className="text-lg font-semibold text-white">
+              Join AWS Student Builder Group
             </h3>
-            <span className="text-xs font-mono text-slate-400">
-              IIT Jodhpur Chapter • 2026-27
+            <span className="text-xs font-mono text-[#6BE63E]">
+              IIT Jodhpur Chapter • 2026–27
             </span>
           </div>
         </div>

@@ -2,8 +2,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #030712;
-  --foreground: #f8fafc;
+  --background: #000000;
+  --surface: #0a0a0a;
+  --surface-elevated: #121212;
+  --foreground: #ffffff;
+  --grid-line: #262626;
+  --studio-orange: #ff5a00;
+  --studio-green: #6be63e;
+  --studio-blue: #007bff;
+  --studio-purple: #a855f7;
+  --studio-pink: #ff3b8b;
   --font-sans: 'Google Sans Flex', 'Google Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Google Sans Code', 'JetBrains Mono', Menlo, monospace;
 }
@@ -15,7 +23,6 @@
   --color-foreground: var(--foreground);
 }
 
-/* Universal Google Sans Flex typography matching Google Antigravity aesthetic */
 html,
 body,
 button,
@@ -49,7 +56,8 @@ pre,
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
-  background-color: #030712;
+  background-color: #000000;
+  overflow-x: hidden;
 }
 
 html.lenis,
@@ -62,102 +70,103 @@ html.lenis {
 }
 
 body {
-  background-color: #030712;
-  color: #f8fafc;
+  background-color: #000000;
+  color: #ffffff;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Craft Buttons */
+/* Studio Square-Cornered Buttons */
 .ag-btn-black {
-  background: #f8fafc;
-  color: #030712;
-  border-radius: 10px;
+  background: #6be63e;
+  color: #000000;
+  border-radius: 0px;
   font-weight: 600;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  padding: 0.5rem 1.125rem;
+  padding: 0.625rem 1.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+  gap: 0.5rem;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+  border: 1px solid #6be63e;
+  font-family: 'Google Sans Code', 'JetBrains Mono', monospace;
 }
 
 .ag-btn-black:hover {
   background: #ffffff;
-  border-color: rgba(255, 255, 255, 0.4);
+  border-color: #ffffff;
+  color: #000000;
 }
 
 .ag-btn-light {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: #f8fafc;
-  border-radius: 10px;
+  background-color: #000000;
+  color: #ffffff;
+  border-radius: 0px;
   font-weight: 500;
   font-size: 0.875rem;
   line-height: 1.25rem;
-  padding: 0.5rem 1.125rem;
+  padding: 0.625rem 1.25rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+  gap: 0.5rem;
+  transition: background-color 0.15s ease-out, border-color 0.15s ease-out, color 0.15s ease-out;
   cursor: pointer;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(12px);
-  font-family: 'Google Sans Flex', 'Google Sans', sans-serif;
+  border: 1px solid #333333;
+  font-family: 'Google Sans Code', 'JetBrains Mono', monospace;
 }
 
 .ag-btn-light:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.2);
+  background-color: #141414;
+  border-color: #ffffff;
   color: #ffffff;
 }
 
-/* Crafted Technical Cards with Quiet Surfaces */
+/* Studio Architectural Cards */
 .ag-card-white {
-  background-color: #0b1120;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  transition: border-color 0.2s ease-out;
+  background-color: #0a0a0a;
+  border: 1px solid #262626;
+  border-radius: 0px;
+  transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
 }
 
 .ag-card-white:hover {
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: #525252;
+  background-color: #101010;
 }
 
 .ag-aura-blue,
 .ag-aura-purple,
 .ag-aura-amber,
 .ag-aura-emerald {
-  background: #090e1c;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0a0a0a;
+  border: 1px solid #262626;
 }
 
-/* Quiet Dark Slate Scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #030712;
+  background: #000000;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
-  border-radius: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background: #262626;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #334155;
+  background: #404040;
 }
 
 /* Selection */
 ::selection {
-  background: rgba(56, 189, 248, 0.25);
-  color: #f8fafc;
+  background: #6be63e;
+  color: #000000;
 }

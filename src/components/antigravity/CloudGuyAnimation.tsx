@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { Terminal, Cloud } from "lucide-react";
+import { StudioTile } from "@/components/studio/StudioMarks";
 
 export const CloudGuyAnimation: React.FC = () => {
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -379,12 +380,20 @@ export const CloudGuyAnimation: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#030712] text-center overflow-hidden">
-      <div className="relative z-10 max-w-6xl mx-auto flex flex-col items-center">
+    <section className="relative py-16 sm:py-24 bg-black border-b border-[#262626] text-center overflow-hidden">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-10 flex flex-col items-center">
+        {/* Studio Header Strip */}
+        <div className="inline-flex items-center gap-3 mb-4">
+          <StudioTile color="blue" glyph="nodes-5" size={28} />
+          <span className="px-3 py-1 bg-[#0a0a0a] border border-[#262626] text-xs font-mono text-neutral-300">
+            01 // AWS SBG Builder in the Cloud
+          </span>
+        </div>
+
         {/* Animated 3D Guy Sitting on Cloud Canvas */}
         <div
           ref={mountRef}
-          className="w-full max-w-2xl h-[360px] sm:h-[420px] md:h-[460px] relative select-none cursor-grab active:cursor-grabbing flex items-center justify-center"
+          className="w-full max-w-2xl h-[340px] sm:h-[400px] md:h-[440px] relative select-none cursor-grab active:cursor-grabbing flex items-center justify-center border border-[#262626] bg-[#050505]"
           title="AWS SBG Builder floating in the cloud • Move cursor to look around"
         >
           {/* Fallback Animated SVG Illustration (used if WebGL is disabled or unavailable) */}
@@ -450,31 +459,29 @@ export const CloudGuyAnimation: React.FC = () => {
             </div>
           )}
 
-          {/* Quiet Status Badge */}
-          <div className="absolute top-2 left-1/2 -translate-x-1/2 inline-flex items-center gap-2 px-3 py-1 rounded-md bg-slate-900/90 backdrop-blur-md border border-white/10 text-xs font-mono text-slate-300 pointer-events-none">
-            <Cloud className="w-3.5 h-3.5 text-slate-400" />
-            <span>AWS SBG Builder in the Cloud</span>
-          </div>
         </div>
 
         {/* Large Clean Statement */}
-        <div className="mt-4 max-w-4xl mx-auto text-center px-4">
-          <h2 className="text-2xl sm:text-4xl md:text-5xl font-normal tracking-tight text-slate-100 leading-[1.25]">
+        <div className="mt-8 max-w-4xl mx-auto text-center px-2">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-medium tracking-tight text-white leading-[1.2]">
             AWS Student Builder Group IITJ is our premier cloud innovation
             community, allowing anyone to build at IIT Jodhpur.
           </h2>
 
-          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm text-slate-400 font-mono">
-            <span className="px-3 py-1 rounded-md bg-slate-900 border border-white/10 text-slate-200 flex items-center gap-2">
-              <Terminal className="w-3.5 h-3.5 text-slate-400" />
+          <div className="mt-6 inline-flex flex-wrap items-center justify-center gap-2 text-xs sm:text-sm text-neutral-300 font-mono">
+            <span className="px-3 py-1.5 bg-[#0a0a0a] border border-[#262626] text-[#6BE63E] flex items-center gap-2">
+              <Terminal className="w-3.5 h-3.5 text-[#6BE63E]" />
               aws sbg init --chapter iitj
             </span>
-            <span className="hidden sm:inline text-slate-600">•</span>
-            <span className="text-slate-300">Serverless</span>
-            <span className="text-slate-600">•</span>
-            <span className="text-slate-300">Microservices</span>
-            <span className="text-slate-600">•</span>
-            <span className="text-slate-200">Amazon Bedrock AI</span>
+            <span className="px-2.5 py-1.5 bg-[#0a0a0a] border border-[#262626] text-neutral-300">
+              Serverless
+            </span>
+            <span className="px-2.5 py-1.5 bg-[#0a0a0a] border border-[#262626] text-neutral-300">
+              Microservices
+            </span>
+            <span className="px-2.5 py-1.5 bg-[#0a0a0a] border border-[#262626] text-neutral-200">
+              Amazon Bedrock AI
+            </span>
           </div>
         </div>
       </div>

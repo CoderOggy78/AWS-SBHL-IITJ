@@ -36,11 +36,11 @@ export default function HomePage() {
 
   return (
     <SmoothScroll>
-      <div className="min-h-screen bg-[#030712] text-slate-100 flex flex-col font-sans selection:bg-sky-500/20 selection:text-sky-100">
+      <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-[#6BE63E] selection:text-black">
         {/* 1. Sleek Frosted Glass Top Navbar */}
         <CleanNavbar onOpenJoinModal={() => setJoinModalOpen(true)} />
 
-        <main className="flex-1">
+        <main className="flex-1 w-full overflow-x-hidden">
           {/* 2. Futuristic Digital Flow Video Hero Section */}
           <CleanHero onOpenJoinModal={() => setJoinModalOpen(true)} />
 

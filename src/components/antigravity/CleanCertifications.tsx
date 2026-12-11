@@ -5,7 +5,8 @@ import {
   FREE_CERTIFICATIONS_DATA,
   CERTIFICATION_CATEGORIES,
 } from "@/data/certifications";
-import { Award, Search, ExternalLink, Clock } from "lucide-react";
+import { Search, ExternalLink, Clock } from "lucide-react";
+import { StudioTile } from "@/components/studio/StudioMarks";
 
 export const CleanCertifications: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
@@ -21,48 +22,52 @@ export const CleanCertifications: React.FC = () => {
     return matchesCat && matchesQuery;
   });
 
-  const getLevelBadge = (level: string) => {
+  const getLevelDot = (level: string) => {
     switch (level) {
       case "Beginner":
-        return "bg-white/5 text-slate-300 border-white/10";
+        return "bg-[#6BE63E]";
       case "Intermediate":
-        return "bg-white/5 text-slate-300 border-white/10";
+        return "bg-[#007BFF]";
       case "Advanced":
-        return "bg-white/5 text-slate-300 border-white/10";
+        return "bg-[#FF5A00]";
       default:
-        return "bg-white/5 text-slate-300 border-white/10";
+        return "bg-neutral-400";
     }
   };
 
   return (
-    <section id="certifications" className="py-24 bg-[#030712] border-t border-white/10 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="certifications" className="bg-black border-b border-[#262626] scroll-mt-16">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-10 py-20 sm:py-24">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono text-slate-300 bg-slate-900 border border-white/10 mb-3">
-            <Award className="w-3.5 h-3.5 text-slate-400" />
-            100 Free Cloud Credentials
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#262626] mb-10">
+          <div className="space-y-4 max-w-2xl">
+            <div className="inline-flex items-center gap-3">
+              <StudioTile color="blue" glyph="ring-4" size={32} />
+              <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1.5">
+                07 // 100 Free Cloud Credentials
+              </span>
+            </div>
+            <h2 className="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+              Free Official AWS Badges & Certifications
+            </h2>
           </div>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white">
-            Free Official AWS Badges & Certifications
-          </h2>
-          <p className="mt-3 text-base text-slate-300">
+          <p className="text-sm sm:text-base text-neutral-400 max-w-md leading-relaxed">
             Earn globally recognized cloud credentials from AWS Skill Builder, AWS Educate,
-            and leading academic partners without expensive exam fees.
+            and leading academic partners without exam fees.
           </p>
         </div>
 
         {/* Filter categories & Search */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
-          <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-2 md:pb-0 no-scrollbar">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-10">
+          <div className="flex items-center gap-0 overflow-x-auto max-w-full min-w-0 no-scrollbar border border-[#262626] bg-[#0a0a0a]">
             {CERTIFICATION_CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors border cursor-pointer ${
+                className={`px-4 py-2.5 text-xs font-mono font-medium whitespace-nowrap transition-colors border-r last:border-r-0 border-[#262626] cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-white text-slate-950 border-white/20 shadow-sm"
-                    : "bg-white/[0.04] text-slate-300 border-white/10 hover:bg-white/10 hover:text-white"
+                    ? "bg-[#6BE63E] text-black font-semibold"
+                    : "text-neutral-400 hover:bg-[#141414] hover:text-white"
                 }`}
               >
                 {cat}
@@ -70,55 +75,52 @@ export const CleanCertifications: React.FC = () => {
             ))}
           </div>
 
-          <div className="relative w-full md:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="relative w-full md:w-80">
+            <Search className="w-4 h-4 text-neutral-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search badges (ML, Security, Cloud)..."
-              className="w-full bg-[#060c1d] border border-white/10 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-white/30 transition-colors"
+              placeholder="Search badges (ML, Security, Cloud)"
+              className="w-full bg-[#0a0a0a] border border-[#262626] pl-10 pr-4 py-2.5 text-xs font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-white transition-colors"
             />
           </div>
         </div>
 
-        {/* Certifications Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Certifications Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-[#262626]">
           {filteredCerts.slice(0, 9).map((cert) => (
             <div
               key={cert.id}
-              className="bg-[#070c18] border border-white/10 rounded-2xl p-6 flex flex-col justify-between hover:border-white/20 transition-colors group"
+              className="bg-[#0a0a0a] border-r border-b border-[#262626] p-6 flex flex-col justify-between hover:bg-[#101010] transition-colors"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] font-mono text-slate-400 font-semibold">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="text-[11px] font-mono text-neutral-400 font-medium">
                     {cert.provider}
                   </span>
-                  <span
-                    className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-medium border ${getLevelBadge(
-                      cert.level
-                    )}`}
-                  >
+                  <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[10px] font-mono font-medium border border-[#262626] bg-black text-neutral-300">
+                    <span className={`w-1.5 h-1.5 ${getLevelDot(cert.level)}`} />
                     {cert.level}
                   </span>
                 </div>
 
-                <h3 className="text-base sm:text-lg font-bold text-white transition-colors mb-2">
+                <h3 className="text-base sm:text-lg font-semibold text-white mb-2 leading-snug">
                   {cert.title}
                 </h3>
 
-                <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed mb-4">
+                <p className="text-xs text-neutral-400 line-clamp-3 leading-relaxed mb-5">
                   {cert.description}
                 </p>
               </div>
 
-              <div className="pt-4 border-t border-white/10">
-                <div className="flex items-center justify-between text-xs text-slate-400 mb-3 font-mono">
+              <div className="pt-4 border-t border-[#262626]">
+                <div className="flex items-center justify-between text-xs text-neutral-400 mb-4 font-mono">
                   <span className="flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-slate-400" />
+                    <Clock className="w-3.5 h-3.5 text-neutral-500" />
                     <span>{cert.duration}</span>
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-white/5 text-[10px] text-slate-300 border border-white/10">
+                  <span className="px-2 py-0.5 bg-black text-[10px] text-[#6BE63E] border border-[#262626]">
                     {cert.credentialType}
                   </span>
                 </div>
@@ -127,15 +129,21 @@ export const CleanCertifications: React.FC = () => {
                   href={cert.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="ag-btn-light text-xs w-full py-2 flex items-center justify-center gap-1.5"
+                  className="ag-btn-light text-xs w-full py-2.5 flex items-center justify-center gap-1.5"
                 >
-                  <span>Start Course / Earn Badge</span>
+                  <span>Start Free Credential</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
             </div>
           ))}
         </div>
+
+        {filteredCerts.length === 0 && (
+          <div className="text-center py-12 border border-t-0 border-[#262626] bg-[#0a0a0a] text-neutral-400 text-xs font-mono">
+            No certifications found matching &quot;{searchQuery}&quot;.
+          </div>
+        )}
       </div>
     </section>
   );
