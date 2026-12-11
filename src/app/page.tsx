@@ -318,28 +318,18 @@ function HomeHub() {
               <div className="inline-flex items-center gap-3">
                 <StudioTile color="orange" glyph="triangle-3" size={30} />
                 <span className="font-mono text-xs text-neutral-300 border border-[#262626] bg-[#0a0a0a] px-3 py-1">
-                  Featured Events
+                  Past Events Archive
                 </span>
               </div>
               <h2 className="text-3xl font-semibold text-white">
-                Upcoming & flagship events
+                Recent chapter events
               </h2>
               <div className="border-t border-l border-[#262626] divide-y divide-[#262626]">
-                <div className="bg-[#0a0a0a] border-r border-[#262626] p-5">
-                  <div className="flex items-center justify-between text-xs font-mono mb-1.5">
-                    <span className="text-[#FF5A00] font-semibold">Flagship Event</span>
-                    <span className="text-neutral-400">IIT Jodhpur</span>
-                  </div>
-                  <div className="text-base font-semibold text-white">Hack-to-Ween 2026</div>
-                  <p className="text-xs text-neutral-400 mt-1">
-                    Themed campus buildathon bringing student developers together to prototype cloud and AI solutions on AWS.
-                  </p>
-                </div>
-                {EVENTS_DATA.slice(0, 2).map((ev) => (
+                {EVENTS_DATA.slice(0, 3).map((ev) => (
                   <div key={ev.id} className="bg-[#0a0a0a] border-r border-b border-[#262626] p-5">
                     <div className="flex items-center justify-between text-xs font-mono mb-1.5">
-                      <span className="text-[#6BE63E]">{ev.status}</span>
-                      <span className="text-neutral-500">{ev.type}</span>
+                      <span className="text-[#6BE63E]">{ev.date} • {ev.time}</span>
+                      <span className="text-neutral-400">{ev.topics[1]}</span>
                     </div>
                     <div className="text-sm font-semibold text-white">{ev.title}</div>
                     <div className="text-xs text-neutral-400 font-mono mt-1 flex items-center gap-1.5">
