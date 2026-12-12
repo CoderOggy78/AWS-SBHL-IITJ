@@ -57,7 +57,7 @@ const SQUADS: Squad[] = [
     index: "03",
     name: "Community Management",
     lead: "Quazi Arqam",
-    members: "Divyansh Singh • Sarthak Goyal • Aarjav Jain",
+    members: "Harshpreet Singh • Lakshya Gupta • Anita Kumari • Sadaf Naaz",
     description:
       "Orchestrating campus-wide AWS GameDays, buildathons, speaker sessions, and weekly peer study jams across batches.",
     tags: ["GameDays", "Cohorts", "Hackathons"],
@@ -70,7 +70,7 @@ const SQUADS: Squad[] = [
     index: "04",
     name: "Social Media Team",
     lead: "Rahul Wakhale",
-    members: "Kunal Sharma • Manasvi • Devansh",
+    members: "Kavita Dixit • Shantanu Joshi • Tanuj Khatkar • Lipika Parida",
     description:
       "Crafting visual identity, builder spotlights, event coverage, and technical storytelling for IIT Jodhpur's cloud community.",
     tags: ["Design System", "Spotlights", "Media"],
@@ -147,7 +147,7 @@ export const TeamFeatureShowcases: React.FC<{ onOpenJoinModal: () => void }> = (
                     <div className="text-xs font-mono text-white font-semibold">
                       Lead: {squad.lead}
                     </div>
-                    <div className="text-[11px] font-mono text-neutral-400 line-clamp-2">
+                    <div className="text-[11px] font-mono text-neutral-400 leading-relaxed">
                       {squad.members}
                     </div>
                   </div>
