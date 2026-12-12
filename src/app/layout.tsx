@@ -33,8 +33,8 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "AWS Student Builders Group IITJ" }],
   icons: {
-    icon: "/brand/aws-sbg-chip-cyan.png",
-    apple: "/brand/aws-sbg-chip-cyan.png",
+    icon: "/brand/aws-sbg-grid-favicon.png",
+    apple: "/brand/aws-sbg-grid-favicon.png",
   },
 };
 
@@ -42,7 +42,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#030712",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
