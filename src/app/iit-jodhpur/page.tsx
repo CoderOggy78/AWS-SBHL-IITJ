@@ -49,10 +49,10 @@ export default function IitJodhpurPage() {
           {/* Key Institutional Facts */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#262626]">
             {[
-              { label: "Established", value: "2008", desc: "Institute of National Importance", hex: "#6BE63E" },
-              { label: "Location", value: "Jodhpur", desc: "Karwar Permanent Campus, Rajasthan", hex: "#FF5A00" },
-              { label: "Campus Area", value: "852 Acres", desc: "Smart, sustainable residential campus", hex: "#007BFF" },
-              { label: "Focus", value: "Tech + AI", desc: "Interdisciplinary engineering & science", hex: "#A855F7" },
+              { label: "Established", value: "2008", desc: "Institute of National Importance", hex: "#926000" },
+              { label: "Location", value: "Jodhpur", desc: "Karwar Permanent Campus, Rajasthan", hex: "#a85d00" },
+              { label: "Campus Area", value: "852 Acres", desc: "Smart, sustainable residential campus", hex: "#24658c" },
+              { label: "Focus", value: "Tech + AI", desc: "Interdisciplinary engineering & science", hex: "#526b83" },
             ].map((stat) => (
               <div key={stat.label} className="bg-[#0a0a0a] border-r border-b border-[#262626] p-6">
                 <div className="font-mono text-xs text-neutral-400">{stat.label}</div>

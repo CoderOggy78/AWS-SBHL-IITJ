@@ -1,144 +1,39 @@
 "use client";
 
-import React from "react";
+import { useEffect, useRef } from "react";
+import { ArrowUpRight, MessageCircle, Users, X } from "lucide-react";
 import { SOCIAL_LINKS } from "@/config/socials";
-import { AwsWordmark, BuilderGridMark } from "@/components/studio/StudioMarks";
-import { X, MessageCircle, ExternalLink, CheckCircle2 } from "lucide-react";
 import { LinkedinIcon } from "@/components/ui/BrandIcons";
 
-interface CleanJoinModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-}
+const channels = [
+  { title: "WhatsApp community", description: "Discuss with fellow builders and get chapter updates.", href: SOCIAL_LINKS.whatsapp, icon: MessageCircle },
+  { title: "AWS Meetup chapter", description: "RSVP for workshops and community sessions.", href: SOCIAL_LINKS.meetup, icon: Users },
+  { title: "LinkedIn", description: "Follow chapter news and session recaps.", href: SOCIAL_LINKS.linkedin, icon: LinkedinIcon },
+];
 
-export const CleanJoinModal: React.FC<CleanJoinModalProps> = ({ isOpen, onClose }) => {
-  if (!isOpen) return null;
+export function CleanJoinModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) dialog.showModal();
+    if (!isOpen && dialog.open) dialog.close();
+  }, [isOpen]);
 
   return (
-    <div data-lenis-prevent className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-      <div data-lenis-prevent className="relative w-full max-w-lg bg-[#0a0a0a] p-6 sm:p-8 border border-[#262626] shadow-2xl text-white">
-        {/* Close Button */}
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-neutral-400 hover:text-white hover:bg-[#141414] border border-transparent hover:border-[#262626] transition-colors cursor-pointer"
-          aria-label="Close modal"
-        >
-          <X className="w-5 h-5" />
-        </button>
-
-        {/* Modal Header */}
-        <div className="flex items-center gap-3 mb-4">
-          <AwsWordmark width={32} />
-          <BuilderGridMark size={30} />
-          <div>
-            <h3 className="text-lg font-semibold text-white">
-              Join AWS Student Builder Group
-            </h3>
-            <span className="text-xs font-mono text-[#6BE63E]">
-              IIT Jodhpur Chapter • 2026–27
-            </span>
-          </div>
+    <dialog data-lenis-prevent ref={ref} className="join-dialog" onCancel={onClose} onClick={e => { if (e.target === e.currentTarget) onClose(); }} aria-labelledby="join-title">
+      <div className="dialog-content">
+        <button className="dialog-close" onClick={onClose} aria-label="Close dialog"><X size={20} /></button>
+        <div className="section-kicker">IIT Jodhpur chapter</div>
+        <h2 id="join-title">Join the community</h2>
+        <p>Connect with the AWS Student Builder Group through one of our community channels.</p>
+        <div className="channel-list">
+          {channels.map(({ title, description, href, icon: Icon }) => <a key={title} href={href} target="_blank" rel="noopener noreferrer">
+            <span className="channel-icon"><Icon size={20} className="h-5 w-5" /></span>
+            <span><strong>{title}</strong><small>{description}</small></span><ArrowUpRight size={17} />
+          </a>)}
         </div>
-
-        <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-6">
-          Connect directly with fellow student builders, join study cohorts, and receive official
-          updates on cloud engineering workshops and hackathons at IIT Jodhpur.
-        </p>
-
-        {/* Channels */}
-        <div className="space-y-3 mb-6">
-          {/* WhatsApp Channel */}
-          <a
-            href={SOCIAL_LINKS.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between p-3.5 rounded-xl bg-[#030712] border border-white/10 hover:border-white/20 hover:bg-white/[0.04] transition-colors group"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center shrink-0">
-                <MessageCircle className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-white">
-                  WhatsApp Discussion Hub
-                </div>
-                <div className="text-xs text-slate-400">
-                  Daily peer discussions, cohort updates & alerts
-                </div>
-              </div>
-            </div>
-            <ExternalLink className="w-4 h-4 text-slate-400" />
-          </a>
-
-          {/* Official Meetup Chapter */}
-          <a
-            href={SOCIAL_LINKS.meetup}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between p-3.5 rounded-xl bg-[#030712] border border-white/10 hover:border-white/20 hover:bg-white/[0.04] transition-colors group"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center shrink-0 font-bold font-mono">
-                M
-              </div>
-              <div>
-                <div className="text-sm font-bold text-white">
-                  Official AWS Meetup Chapter
-                </div>
-                <div className="text-xs text-slate-400">
-                  RSVP for upcoming student builder meetups
-                </div>
-              </div>
-            </div>
-            <ExternalLink className="w-4 h-4 text-slate-400" />
-          </a>
-
-          {/* LinkedIn Page */}
-          <a
-            href={SOCIAL_LINKS.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-between p-3.5 rounded-xl bg-[#030712] border border-white/10 hover:border-white/20 hover:bg-white/[0.04] transition-colors group"
-          >
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 text-slate-300 flex items-center justify-center shrink-0">
-                <LinkedinIcon className="w-5 h-5" />
-              </div>
-              <div>
-                <div className="text-sm font-bold text-white">
-                  LinkedIn Official Page
-                </div>
-                <div className="text-xs text-slate-400">
-                  Spotlights, session recaps, and announcements
-                </div>
-              </div>
-            </div>
-            <ExternalLink className="w-4 h-4 text-slate-400" />
-          </a>
-        </div>
-
-        {/* Benefits List */}
-        <div className="p-4 rounded-xl bg-[#030712] border border-white/10 space-y-2 mb-6 text-xs text-slate-300">
-          <div className="font-semibold text-white mb-1">
-            Community Membership Highlights
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span>Zero membership fee — open to all IIT Jodhpur students</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span>Curated zero-to-hero cloud curriculum and certification study cohorts</span>
-          </div>
-        </div>
-
-        <button
-          onClick={onClose}
-          className="ag-btn-light w-full py-2.5 text-sm cursor-pointer"
-        >
-          Close
-        </button>
       </div>
-    </div>
+    </dialog>
   );
-};
+}

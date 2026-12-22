@@ -84,25 +84,25 @@ export default function AboutSbgPage() {
                 title: "Student-Led Structure",
                 desc: "Organized by student leaders on campus who design the semester roadmap, recruit squad leads, and host technical sessions.",
                 icon: Users,
-                hex: "#A855F7",
+                hex: "#526b83",
               },
               {
                 title: "What Leaders Do",
                 desc: "Chapter leaders mentor peers, coordinate with AWS Developer Advocates, and bridge campus talent with the broader AWS community.",
                 icon: Compass,
-                hex: "#FF5A00",
+                hex: "#a85d00",
               },
               {
                 title: "Hands-On Building",
                 desc: "Every concept is paired with practical labs—deploying containers, serverless APIs, IAM policies, and RAG pipelines.",
                 icon: Terminal,
-                hex: "#6BE63E",
+                hex: "#926000",
               },
               {
                 title: "AWS Ecosystem Support",
                 desc: "Access to AWS Skill Builder pathways, AWS Educate badges, community speaker networks, and hackathon sandboxes.",
                 icon: Award,
-                hex: "#007BFF",
+                hex: "#24658c",
               },
             ].map((item) => {
               const Icon = item.icon;

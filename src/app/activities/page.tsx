@@ -17,37 +17,37 @@ export default function ActivitiesPage() {
       title: "Hands-On Cloud Workshops",
       desc: "Guided live sessions covering VPC networking, IAM least-privilege policies, EC2, S3, and Infrastructure as Code with AWS CDK.",
       icon: Terminal,
-      hex: "#6BE63E",
+      hex: "#926000",
     },
     {
       title: "Systems Paper Reading Circle",
       desc: "Weekly Sunday deconstructions of seminal papers (Dynamo, Aurora, Firecracker, MapReduce) paired with reproducible AWS CLI experiments.",
       icon: BookOpen,
-      hex: "#A855F7",
+      hex: "#526b83",
     },
     {
       title: "Buildathons & GameDays",
       desc: "Team-based 24–36 hour rapid prototyping sprints tackling campus, sustainability, and generative AI challenges.",
       icon: Zap,
-      hex: "#FF5A00",
+      hex: "#a85d00",
     },
     {
       title: "Collaborative Project Cohorts",
       desc: "Semester-long engineering pods building open-source tools, RAG agents on Amazon Bedrock, and serverless microservices.",
       icon: Layers,
-      hex: "#007BFF",
+      hex: "#24658c",
     },
     {
       title: "Certification Study Jams",
       desc: "Peer-mentored preparation for AWS Cloud Practitioner, Solutions Architect Associate, and AI Practitioner credentials.",
       icon: Cpu,
-      hex: "#FF3B8B",
+      hex: "#526b83",
     },
     {
       title: "Community Meetups & Demos",
       desc: "Monthly show-and-tell sessions where IITJ student builders present live architecture diagrams and project demos.",
       icon: Users,
-      hex: "#6BE63E",
+      hex: "#926000",
     },
   ];
 
