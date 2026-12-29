@@ -1,7 +1,36 @@
 import { EventItem } from "@/types/os";
 import { SOCIAL_LINKS } from "@/config/socials";
 
+export const UPCOMING_EVENTS: EventItem[] = [
+  {
+    id: "coffee-with-cloud",
+    title: "Coffee with Cloud",
+    date: "Tue, Jan 12, 2027",
+    time: "9:00 AM IST",
+    venue: "Pune, Maharashtra",
+    type: "Builder Session",
+    status: "Upcoming",
+    description: "A one-day offline meetup in Pune for cloud conversations with the AWS Student Builder Group IIT Jodhpur community.",
+    registrationUrl: SOCIAL_LINKS.meetup,
+    meetupUrl: SOCIAL_LINKS.meetup,
+    topics: ["In person", "19 attendees", "Cloud", "Community"],
+  },
+];
+
 export const EVENTS_DATA: EventItem[] = [
+  {
+    id: "ai-explain-yourself",
+    title: "AI, Explain Yourself",
+    date: "Tue, Dec 29, 2026",
+    time: "7:00–8:30 PM IST",
+    venue: "Online",
+    type: "Workshop",
+    status: "Completed",
+    description: "A hands-on RAG workshop hosted online by AWS Student Builder Group IIT Jodhpur.",
+    registrationUrl: SOCIAL_LINKS.meetup,
+    meetupUrl: SOCIAL_LINKS.meetup,
+    topics: ["Online", "58 attendees", "AI", "RAG"],
+  },
   {
     id: "explore-networking-with-aws",
     title: "Explore Networking with AWS",

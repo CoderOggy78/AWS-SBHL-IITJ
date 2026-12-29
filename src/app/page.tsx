@@ -3,7 +3,7 @@ import { ArrowRight, BookOpen, CalendarDays, Code2, Database, Globe, Layers, Loc
 import { StudioShell } from "@/components/studio/StudioShell";
 
 import { HomeJoinButton } from "@/components/studio/HomeJoinButton";
-import { EVENTS_DATA } from "@/data/events";
+import { EVENTS_DATA, UPCOMING_EVENTS } from "@/data/events";
 
 const paths = [
   { title: "Activities & labs", description: "Get hands-on with AWS CLI labs, workshops and peer reading circles.", href: "/activities", icon: Code2, label: "Practice" },
@@ -75,11 +75,11 @@ export default function HomePage() {
       <section className="home-section">
         <div className="content-width">
           <div className="section-heading">
-            <div><div className="section-kicker">From the chapter</div><h2>Recent events</h2></div>
+            <div><div className="section-kicker">From the chapter</div><h2>Upcoming & recent events</h2></div>
             <Link href="/events" className="card-link">View event archive <ArrowRight size={16} /></Link>
           </div>
           <div className="event-list">
-            {EVENTS_DATA.slice(0, 3).map(ev => <Link href="/events" key={ev.id} className="event-row">
+            {[...UPCOMING_EVENTS, ...EVENTS_DATA.slice(0, 2)].map(ev => <Link href="/events" key={ev.id} className="event-row">
               <span className="event-date"><CalendarDays size={18} /> {ev.date}</span>
               <span className="event-title">{ev.title}</span>
               <span className="event-type">{ev.type}</span><ArrowRight size={17} />

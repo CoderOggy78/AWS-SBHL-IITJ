@@ -4,7 +4,7 @@ import { Calendar, Clock, ExternalLink, ArrowRight, Users, Globe } from "lucide-
 import { StudioShell } from "@/components/studio/StudioShell";
 import { PageHero } from "@/components/studio/PageHero";
 import { StudioRibbon } from "@/components/studio/StudioMarks";
-import { EVENTS_DATA } from "@/data/events";
+import { EVENTS_DATA, UPCOMING_EVENTS } from "@/data/events";
 import { SOCIAL_LINKS } from "@/config/socials";
 
 export const metadata: Metadata = {
@@ -20,7 +20,7 @@ export default function EventsPage() {
         index="06"
         eyebrow="Meetup Archive"
         title="Chapter Events"
-        subtitle="Verified sessions, technical workshops, and Hack-to-Ween 2026 hosted by AWS Student Builder Group — IIT Jodhpur (493+ Meetup members)."
+        subtitle="Verified sessions, technical workshops, and Hack-to-Ween 2026 hosted by AWS Student Builder Group — IIT Jodhpur."
         color="orange"
         glyph="nodes-5"
         clusterVariant="c"
@@ -52,11 +52,17 @@ export default function EventsPage() {
             <div className="space-y-2">
               <div className="font-mono text-xs text-[#6BE63E]">Upcoming Events</div>
               <h2 className="text-xl sm:text-2xl font-semibold text-white">
-                Follow our official AWS Meetup chapter for upcoming sessions
+                {UPCOMING_EVENTS[0].title}
               </h2>
               <p className="text-xs sm:text-sm text-neutral-400">
-                New workshops, speaker sessions, and buildathons are announced directly on Meetup and WhatsApp.
+                {UPCOMING_EVENTS[0].description}
               </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-neutral-300">
+              <span>{UPCOMING_EVENTS[0].date}</span>
+              <span>{UPCOMING_EVENTS[0].time}</span>
+              <span>{UPCOMING_EVENTS[0].venue}</span>
+              <span>{UPCOMING_EVENTS[0].topics[1]} at listing</span>
             </div>
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
@@ -65,7 +71,7 @@ export default function EventsPage() {
                 rel="noopener noreferrer"
                 className="ag-btn-black text-xs"
               >
-                <span>Check Meetup</span>
+                <span>View on Meetup</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
               <a
@@ -85,7 +91,7 @@ export default function EventsPage() {
               <div className="font-mono text-xs text-[#FF5A00]">
                 Past Events ({EVENTS_DATA.length} Featured)
               </div>
-              <div className="font-mono text-xs text-neutral-400">493 Meetup Members</div>
+              <div className="font-mono text-xs text-neutral-400">AWS SBG IIT Jodhpur</div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 border-t border-l border-[#262626]">
