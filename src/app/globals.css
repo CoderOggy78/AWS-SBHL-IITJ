@@ -311,13 +311,13 @@ body, .studio-site, .paths-section { background:#000; color:#f5f5f5; }
 .editorial-home h1,.editorial-home h2,.editorial-home h3,.editorial-home p,.editorial-home a,.editorial-home button { font-family:inherit; }
 .editorial-width { width:min(87%, 1280px); margin:auto; }
 .editorial-hero { position:relative; min-height:970px; overflow:hidden; background:linear-gradient(165deg,#c2c9e5 0%,#adc6e0 49%,#e9d7c6 100%); }
-.editorial-hero::after,.editorial-work::after,.editorial-night::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.13; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E"); }
+.editorial-hero::after,.editorial-work::after,.editorial-night::after { content:""; position:absolute; inset:0; pointer-events:none; opacity:.13; background-image:radial-gradient(#fff 0.6px,transparent 0.8px); background-size:5px 5px; }
 .hero-intro { position:relative; z-index:2; padding-top:145px; }
 .editorial-eyebrow { font:11px/1.4 ui-monospace,monospace !important; letter-spacing:.12em; margin:0 0 18px; }
 .hero-intro h1 { font-weight:400; font-size:clamp(68px,9vw,130px); line-height:.95; letter-spacing:-.065em; margin:0; }
 .hero-intro h1 span,.editorial-heading h2 span { color:#ec5529; }
 .hero-subtitle { font-size:20px; margin:25px 0 0; }
-.sky-cloud { position:absolute; width:460px; height:190px; opacity:.65; background:radial-gradient(ellipse at center,#fff 0%,#fff9 36%,transparent 70%); filter:blur(18px); }
+.sky-cloud { position:absolute; width:460px; height:190px; opacity:.65; background:radial-gradient(ellipse at center,#fff 0%,#fff9 36%,transparent 70%); }
 .cloud-one { top:90px; right:3%; }.cloud-two { top:290px; left:-8%; }
 .hero-composition { position:relative; max-width:1440px; height:680px; margin:0 auto; }
 .outline-letter { position:absolute; top:-115px; font-size:clamp(350px,49vw,680px); line-height:1; color:transparent; -webkit-text-stroke:1px #37333a; opacity:.65; }
@@ -427,8 +427,6 @@ body, .studio-site, .paths-section { background:#000; color:#f5f5f5; }
   @keyframes editorial-enter { from { opacity:.35; transform:translateY(35px); } to { opacity:1; transform:translateY(0); } }
   @supports (animation-timeline: scroll()) {
     .editorial-hero .hero-dots { animation: dots-drift linear both; animation-timeline:scroll(root block); animation-range:0px 850px; }
-    .editorial-hero .outline-one { animation: letter-drift linear both; animation-timeline:scroll(root block); animation-range:0px 900px; }
-    .editorial-hero .outline-two { animation: letter-drift-reverse linear both; animation-timeline:scroll(root block); animation-range:0px 900px; }
     .editorial-hero .paper-stamp { animation: paper-drift linear both; animation-timeline:scroll(root block); animation-range:0px 1000px; }
     @keyframes dots-drift { to { transform:translateX(8%) scale(.78); } }
     @keyframes letter-drift { to { transform:translateY(-120px) rotate(-12deg); } }
@@ -469,3 +467,18 @@ body, .studio-site, .paths-section { background:#000; color:#f5f5f5; }
   87.5% { left:14.65%; top:85.35%; }
 }
 @media(prefers-reduced-motion:reduce) { .atom-track i { left:0; top:50%; } }
+
+/* Native scrolling and compositor-friendly atom movement. */
+.night-orbit.atom { container-type:inline-size; }
+.atom-track i { left:50%; top:50%; animation-name:atom-orbit-composited; }
+@keyframes atom-orbit-composited {
+  0%,100% { transform:translate(calc(-50% - 40cqw), -50%); }
+  12.5% { transform:translate(calc(-50% - 28.3cqw), calc(-50% - 10.6cqw)); }
+  25% { transform:translate(-50%, calc(-50% - 15cqw)); }
+  37.5% { transform:translate(calc(-50% + 28.3cqw), calc(-50% - 10.6cqw)); }
+  50% { transform:translate(calc(-50% + 40cqw), -50%); }
+  62.5% { transform:translate(calc(-50% + 28.3cqw), calc(-50% + 10.6cqw)); }
+  75% { transform:translate(-50%, calc(-50% + 15cqw)); }
+  87.5% { transform:translate(calc(-50% - 28.3cqw), calc(-50% + 10.6cqw)); }
+}
+@media (prefers-reduced-motion:reduce) { .atom-track i { left:0; top:50%; animation:none; } }
