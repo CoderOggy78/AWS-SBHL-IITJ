@@ -1,100 +1,56 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, CalendarDays, Code2, Database, Globe, Layers, Lock, Server, Sparkles, Users, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { StudioShell } from "@/components/studio/StudioShell";
-
 import { HomeJoinButton } from "@/components/studio/HomeJoinButton";
 import { EVENTS_DATA, UPCOMING_EVENTS } from "@/data/events";
 
-const paths = [
-  { title: "Activities & labs", description: "Get hands-on with AWS CLI labs, workshops and peer reading circles.", href: "/activities", icon: Code2, label: "Practice" },
-  { title: "Learning resources", description: "Explore curated lectures, certification badges and cloud learning paths.", href: "/resources", icon: BookOpen, label: "Learn" },
-  { title: "Chapter events", description: "Find workshops, builder sessions and hackathons from our community.", href: "/events", icon: CalendarDays, label: "Connect" },
-];
-const topics = [
-  { name: "Compute & containers", detail: "EC2, ECS, EKS", icon: Server },
-  { name: "Storage", detail: "S3, EBS, Glacier", icon: Layers },
-  { name: "Networking", detail: "VPC, Route 53, CloudFront", icon: Globe },
-  { name: "Databases", detail: "RDS, Aurora, DynamoDB", icon: Database },
-  { name: "Security & identity", detail: "IAM, KMS, GuardDuty", icon: Lock },
-  { name: "Serverless", detail: "Lambda, API Gateway", icon: Zap },
-  { name: "AI & machine learning", detail: "SageMaker, Amazon Bedrock", icon: Sparkles },
+const explorations = [
+  { number: "01", title: "Activities & labs", description: "Get hands-on with cloud workshops, CLI labs and reading circles.", href: "/activities", color: "paper" },
+  { number: "02", title: "Learning resources", description: "Find lectures, learning paths and AWS certification resources.", href: "/resources", color: "orange" },
+  { number: "03", title: "Chapter events", description: "Meet builders at workshops, community sessions and hackathons.", href: "/events", color: "paper" },
+  { number: "04", title: "Our chapter", description: "A student-led community building together at IIT Jodhpur.", href: "/community", color: "lavender" },
+  { number: "05", title: "Meet the team", description: "The students and faculty behind our community.", href: "/team", color: "paper" },
+  { number: "06", title: "Explore AWS", description: "Start with the services and ideas that power the cloud.", href: "/about-aws", color: "paper" },
 ];
 
 export default function HomePage() {
   return (
     <StudioShell>
-      <section className="home-hero">
-        <div className="hero-inner">
-          <div className="hero-copy">
-            <div className="hero-kicker"><span /> AWS Student Builder Group · IIT Jodhpur</div>
-            <h1>Build on the cloud.<br />Build together.</h1>
-            <p>Join the student-led AWS community at IIT Jodhpur. Learn cloud architecture, explore generative AI and build real systems with fellow students.</p>
-            <div className="hero-actions">
-              <HomeJoinButton />
-              <Link href="/about-aws" className="hero-text-link">Explore AWS <ArrowRight size={17} /></Link>
-            </div>
+      <div className="editorial-home">
+        <section className="editorial-hero" id="top">
+          <div className="sky-cloud cloud-one" aria-hidden="true" /><div className="sky-cloud cloud-two" aria-hidden="true" />
+          <div className="editorial-width hero-intro">
+            <p className="editorial-eyebrow">AWS STUDENT BUILDER GROUP · IIT JODHPUR</p>
+            <h1>Build together<span>.</span></h1>
+            <p className="hero-subtitle">A little curiosity can go a long way.</p>
           </div>
+          <div className="hero-composition" aria-hidden="true">
+            <div className="outline-letter outline-one">a</div><div className="outline-letter outline-two">w</div><div className="outline-letter outline-three">s</div>
+            <div className="hero-dots"><i/><i/><i/><i/><i/><i/></div>
+            <div className="paper-piece paper-note"><small>THE CHAPTER / 01</small><p>For the curious,<br />the builders,<br />and the ones<br />just getting started.</p><span>↘ SCROLL TO EXPLORE</span></div>
+            <div className="paper-piece paper-orange"><small>INDIAN INSTITUTE OF TECHNOLOGY JODHPUR</small><strong>Learn.<br />Build.<br />Share.</strong></div>
+            <div className="paper-piece paper-stamp"><small>THE STUDENT BUILDER GROUP</small><strong>Cloud is<br /><em>better together.</em></strong><span>EST. IIT JODHPUR ↗</span></div>
+          </div>
+        </section>
 
-        </div>
-      </section>
+        <section className="editorial-about editorial-section" id="about">
+          <div className="editorial-width about-layout"><div><p className="editorial-eyebrow">A STUDENT COMMUNITY</p><h2>Ideas grow<br /><em>when we share.</em></h2></div><div className="about-copy"><p>We’re a student-led community at IIT Jodhpur, learning how the cloud works by building, experimenting and helping each other along the way.</p><Link href="/community">A little more about us <ArrowRight size={16} /></Link></div></div>
+        </section>
 
-      <section className="home-section paths-section">
-        <div className="content-width">
-          <div className="section-heading">
-            <div><div className="section-kicker">Start exploring</div><h2>Find your way to build</h2></div>
-            <p>Practical learning and community experiences for every stage.</p>
+        <section className="editorial-work editorial-section" id="explore">
+          <div className="editorial-width"><div className="editorial-heading"><div><p className="editorial-eyebrow">A PLACE TO BEGIN</p><h2>Find your way in<span>.</span></h2></div><p>There’s more than one way to build. Start wherever you feel curious.</p></div>
+            <div className="paper-grid">{explorations.map((item) => <Link className={`exploration-card ${item.color}`} href={item.href} key={item.number}><span className="paper-number">{item.number}</span><div><h3><span>●</span> {item.title}</h3><p>{item.description}</p><span className="paper-link">Explore →</span></div></Link>)}</div>
           </div>
-          <div className="path-grid">
-            {paths.map(({ title, description, href, icon: Icon, label }) =>
-              <Link href={href} className="path-card" key={href}>
-                <div className="path-card-top"><span className="path-icon"><Icon size={23} strokeWidth={1.7} /></span><span className="path-label">{label}</span></div>
-                <h3>{title}</h3><p>{description}</p>
-                <span className="card-link">Explore <ArrowRight size={16} /></span>
-              </Link>
-            )}
-          </div>
-        </div>
-      </section>
+        </section>
 
-      <section className="home-section topics-section">
-        <div className="content-width topic-layout">
-          <div className="topic-intro">
-            <div className="section-kicker">Cloud foundations</div>
-            <h2>What we explore</h2>
-            <p>From infrastructure fundamentals to AI, discover the AWS services we use in our sessions.</p>
-            <Link href="/about-aws" className="card-link">Explore AWS guide <ArrowRight size={16} /></Link>
-          </div>
-          <div className="topic-list">
-            {topics.map(({ name, detail, icon: Icon }) => <Link href="/about-aws" key={name} className="topic-item">
-              <Icon size={19} strokeWidth={1.7} /><span><strong>{name}</strong><small>{detail}</small></span><ArrowRight size={15} className="topic-arrow" />
-            </Link>)}
-          </div>
-        </div>
-      </section>
+        <section className="editorial-night editorial-section" id="community">
+          <div className="stars" aria-hidden="true" />
+          <div className="editorial-width night-layout"><div><p className="editorial-eyebrow">CLOUD / COMMUNITY / CURIOSITY</p><h2>There’s room<br />for <em>everyone.</em></h2><p>Whether you’re taking your first steps or already building in the cloud, there’s a place for you here.</p><HomeJoinButton /></div><div className="night-orbit atom" aria-hidden="true"><span className="atom-nucleus"/><span className="atom-track atom-track-one"><i/></span><span className="atom-track atom-track-two"><i/></span><span className="atom-track atom-track-three"><i/></span></div></div>
+        </section>
 
-      <section className="home-section">
-        <div className="content-width">
-          <div className="section-heading">
-            <div><div className="section-kicker">From the chapter</div><h2>Upcoming & recent events</h2></div>
-            <Link href="/events" className="card-link">View event archive <ArrowRight size={16} /></Link>
-          </div>
-          <div className="event-list">
-            {[...UPCOMING_EVENTS, ...EVENTS_DATA.slice(0, 2)].map(ev => <Link href="/events" key={ev.id} className="event-row">
-              <span className="event-date"><CalendarDays size={18} /> {ev.date}</span>
-              <span className="event-title">{ev.title}</span>
-              <span className="event-type">{ev.type}</span><ArrowRight size={17} />
-            </Link>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="community-band">
-        <div className="content-width community-band-inner">
-          <span className="community-icon"><Users size={27} strokeWidth={1.6} /></span>
-          <div><h2>Meet the chapter</h2><p>Discover our student leadership, squads and community at IIT Jodhpur.</p></div>
-          <Link href="/community" className="card-link">About the chapter <ArrowRight size={16} /></Link>
-        </div>
-      </section>
+        <section className="editorial-events editorial-section" id="events"><div className="editorial-width"><div className="editorial-heading"><div><p className="editorial-eyebrow">FROM THE COMMUNITY</p><h2>What’s happening<span>.</span></h2></div><Link href="/events" className="editorial-text-link">All events <ArrowRight size={16} /></Link></div><div className="editorial-event-list">{[...UPCOMING_EVENTS, ...EVENTS_DATA.slice(0, 2)].map((event, index) => <Link href="/events" key={event.id} className="editorial-event"><span className="event-index">0{index + 1}</span><span className="editorial-event-name">{event.title}</span><span className="editorial-event-date">{event.date} · {event.venue}</span><ArrowRight size={18}/></Link>)}</div></div></section>
+        <section className="editorial-closing"><div className="editorial-width"><p className="editorial-eyebrow">THE NEXT IDEA STARTS HERE</p><h2>Let’s build<br /><em>something.</em></h2><Link href="/community">Meet the chapter ↗</Link></div></section>
+      </div>
     </StudioShell>
   );
 }

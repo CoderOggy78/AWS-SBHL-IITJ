@@ -15,9 +15,10 @@ interface PageHeroProps {
   actions?: React.ReactNode;
 }
 
-export function PageHero({ eyebrow, title, subtitle, actions }: PageHeroProps) {
+export function PageHero({ index, eyebrow, title, subtitle, actions }: PageHeroProps) {
   return (
     <section className="page-hero">
+      <div className="page-hero-art" aria-hidden="true"><span className="page-hero-outline">sbg</span><span className="page-hero-dots"><i/><i/><i/><i/><i/></span><span className="page-hero-index">{index} / IIT JODHPUR</span></div>
       <div className="content-width">
         <Link href="/" className="back-link"><ArrowLeft size={15} /> Home</Link>
         <div className="section-kicker">{eyebrow}</div>

@@ -2,9 +2,11 @@
 
 import { useEffect } from "react";
 import Lenis from "lenis";
+import { usePathname } from "next/navigation";
 import "lenis/dist/lenis.css";
 
 export function SmoothScroll() {
+  const pathname = usePathname();
   useEffect(() => {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let lenis: Lenis | undefined;
@@ -28,14 +30,14 @@ export function SmoothScroll() {
         }
       });
     }, { threshold: 0.12 });
-    document.querySelectorAll(".home-section, .community-band").forEach((section) => observer.observe(section));
+    document.querySelectorAll(".editorial-section, .editorial-closing, main > section:not(.page-hero), main > section:not(.page-hero) [class~=grid]").forEach((section) => observer.observe(section));
 
     return () => {
       preference.removeEventListener("change", updateMotion);
       observer.disconnect();
       lenis?.destroy();
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
